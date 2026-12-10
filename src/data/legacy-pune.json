@@ -1,0 +1,68 @@
+[
+  {
+    "id": "gate",
+    "city": "Pune",
+    "area": "Shaniwar Peth",
+    "title": "Fort courtyard",
+    "theme": "Heritage",
+    "route": "The old city trail",
+    "minutes": 40,
+    "entry": 25,
+    "food": 0
+  },
+  {
+    "id": "museum",
+    "city": "Pune",
+    "area": "Shaniwar Peth",
+    "title": "Heritage gallery",
+    "theme": "Heritage",
+    "route": "The old city trail",
+    "minutes": 35,
+    "entry": 40,
+    "food": 0
+  },
+  {
+    "id": "grove",
+    "city": "Pune",
+    "area": "Aundh",
+    "title": "Banyan grove",
+    "theme": "Outdoors",
+    "route": "The green escape",
+    "minutes": 35,
+    "entry": 0,
+    "food": 0
+  },
+  {
+    "id": "park",
+    "city": "Pune",
+    "area": "Aundh",
+    "title": "Lakeside gardens",
+    "theme": "Outdoors",
+    "route": "The green escape",
+    "minutes": 40,
+    "entry": 20,
+    "food": 0
+  },
+  {
+    "id": "cafe",
+    "city": "Pune",
+    "area": "Deccan",
+    "title": "Corner chai café",
+    "theme": "Food",
+    "route": "The café ramble",
+    "minutes": 30,
+    "entry": 0,
+    "food": 60
+  },
+  {
+    "id": "bites",
+    "city": "Pune",
+    "area": "Deccan",
+    "title": "Courtyard snack stop",
+    "theme": "Food",
+    "route": "The café ramble",
+    "minutes": 35,
+    "entry": 0,
+    "food": 90
+  }
+]

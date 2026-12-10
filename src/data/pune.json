@@ -1,0 +1,68 @@
+[
+  {
+    "id": "shaniwar-wada",
+    "city": "Pune",
+    "area": "Old City",
+    "title": "Shaniwar Wada",
+    "theme": "Heritage",
+    "route": "Palaces of old Pune",
+    "minutes": 40,
+    "entry": 25,
+    "food": 0
+  },
+  {
+    "id": "lal-mahal",
+    "city": "Pune",
+    "area": "Old City",
+    "title": "Lal Mahal",
+    "theme": "Heritage",
+    "route": "Palaces of old Pune",
+    "minutes": 35,
+    "entry": 40,
+    "food": 0
+  },
+  {
+    "id": "saras-baug",
+    "city": "Pune",
+    "area": "Saras Baug",
+    "title": "Saras Baug",
+    "theme": "Outdoors",
+    "route": "An afternoon in the gardens",
+    "minutes": 35,
+    "entry": 0,
+    "food": 0
+  },
+  {
+    "id": "peshwe-park",
+    "city": "Pune",
+    "area": "Saras Baug",
+    "title": "Peshwe Park",
+    "theme": "Outdoors",
+    "route": "An afternoon in the gardens",
+    "minutes": 40,
+    "entry": 20,
+    "food": 0
+  },
+  {
+    "id": "goodluck",
+    "city": "Pune",
+    "area": "Deccan",
+    "title": "Café Goodluck",
+    "theme": "Food",
+    "route": "A taste of FC Road",
+    "minutes": 30,
+    "entry": 0,
+    "food": 60
+  },
+  {
+    "id": "vaishali",
+    "city": "Pune",
+    "area": "Deccan",
+    "title": "Vaishali",
+    "theme": "Food",
+    "route": "A taste of FC Road",
+    "minutes": 35,
+    "entry": 0,
+    "food": 90
+  }
+]

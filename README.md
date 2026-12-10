@@ -68,4 +68,4 @@ Each bookmark change merges with the latest browser data. Tabs receive storage u
 
 ## Browser regression tests
 
-With desktop Google Chrome installed, run `npm ci`, `npm test`, `npm run test:ui` and `npm run build`. Browser tests start a local Vite server on port 5197. They cover form errors, focus, live count text, provider failure, cross-tab bookmarks, theme storage and responsive layouts.
+Run `npm ci`, `npx playwright install chromium`, `npm test`, `npm run test:ui` and `npm run build`. Browser tests start a local Vite server on port 5197. They cover form errors, focus, live count text, provider failure, cross-tab bookmarks, theme storage and responsive layouts.

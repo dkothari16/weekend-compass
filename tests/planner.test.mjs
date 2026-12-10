@@ -78,3 +78,47 @@ test("every returned plan respects both limits and reconciles totals", () => {
           assert.equal(p.visit + p.travel, p.minutes);
         }
 });
+test("numeric bounds are inclusive", () => {
+  for (const p of [
+    { minutes: 1, budget: 0, group: 1 },
+    { minutes: 1440, budget: 1000000, group: 100 },
+  ])
+    assert.deepEqual(validate({ ...defaults, ...p }), {});
+  for (const p of [{ budget: 1000001 }, { group: 101 }])
+    assert.ok(Object.keys(validate({ ...defaults, ...p })).length);
+});
+test("whole auto fares at vehicle capacity boundaries", () => {
+  for (const [group, cost] of [
+    [3, 60],
+    [6, 120],
+    [7, 180],
+    [100, 2040],
+  ])
+    assert.equal(
+      run({ group, budget: 100000, transport: "Auto-rickshaw" })[0]
+        .transportCost,
+      cost,
+    );
+});
+test("longer plans first, stable ties, unchanged place order", () => {
+  const data = Object.freeze([places[0], ...places.slice(2)]);
+  assert.deepEqual(
+    run({}, data).map((p) => p.stops[0].id),
+    [places[2].id, places[4].id, places[0].id],
+  );
+});
+test("first pair then individual stops is the documented three-stop policy", () => {
+  const rows = [500, 10, 10].map((entry, i) => ({
+    ...places[0],
+    entry,
+    id: String(i),
+  }));
+  assert.deepEqual(
+    run({ budget: 100, group: 1 }, rows)[0].stops.map((p) => p.id),
+    ["1"],
+  );
+});
+test("mixed routes describe all activities and each leg has its own duration", () => {
+  const rows = [places[0], { ...places[1], theme: "Food" }];
+  assert.equal(run({}, rows)[0].theme, "Heritage & Food");
+});

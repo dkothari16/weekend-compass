@@ -3,12 +3,20 @@ import photos from "../data/photos.json";
 import type { Place } from "../planner/planner";
 import { Icon } from "./Icon";
 
+const widths = {
+  vaishali: 1440,
+  "saras-baug": 1440,
+  goodluck: 1440,
+  "lal-mahal": 1440,
+  "peshwe-park": 1440,
+  "shaniwar-wada": 1440,
+};
 type PhotoId = keyof typeof photos;
 const imagePath = (id: string) => "./photos/" + id + ".jpg";
 const featured = [
-  { id: "lal-mahal", name: "Lal Mahal", area: "Old City" },
-  { id: "saras-baug", name: "Saras Baug", area: "Saras Baug" },
-  { id: "goodluck", name: "Café Goodluck", area: "Deccan" },
+  { id: "lal-mahal", name: "Lal Mahal" },
+  { id: "saras-baug", name: "Saras Baug" },
+  { id: "goodluck", name: "Café Goodluck" },
 ];
 
 export function DestinationCover() {
@@ -33,6 +41,8 @@ export function DestinationCover() {
         <img
           key={place.id}
           src={imagePath(place.id)}
+          srcSet={`./photos/${place.id}-480.jpg 480w, ${imagePath(place.id)} ${widths[place.id as PhotoId]}w`}
+          sizes="(max-width: 500px) 100vw, (max-width: 1232px) 54vw, 650px"
           alt={place.name + ", Pune"}
           fetchPriority="high"
         />
@@ -59,7 +69,7 @@ export function StopPhotos({
   theme,
 }: {
   stops: Place[];
-  theme: Place["theme"];
+  theme: string;
 }) {
   const [index, setIndex] = useState(0);
   const stop = stops[index] ?? stops[0];
@@ -69,6 +79,8 @@ export function StopPhotos({
     <figure className="stop-photo">
       <img
         src={imagePath(stop.id)}
+        srcSet={`./photos/${stop.id}-480.jpg 480w, ${imagePath(stop.id)} ${widths[stop.id as PhotoId]}w`}
+        sizes="(max-width: 600px) 100vw, (max-width: 940px) 50vw, 390px"
         alt={stop.title + ", Pune"}
         loading="lazy"
       />

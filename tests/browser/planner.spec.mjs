@@ -1,0 +1,112 @@
+import { test, expect } from "@playwright/test";
+const filters = (page) => page.locator(".filters > summary");
+test("field-level descriptions, input focus and live match counts", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await filters(page).click();
+  await expect(page.getByText("3 itineraries found.")).toBeAttached();
+  const minutes = page.getByRole("spinbutton", {
+    name: "Available time (min)",
+    exact: true,
+  });
+  await minutes.fill("");
+  await minutes.press("Tab");
+  await expect(minutes).toHaveAttribute("aria-invalid", "true");
+  await expect(minutes).toHaveAccessibleDescription(/Enter a whole number/);
+  await page.getByRole("button", { name: "View itineraries" }).click();
+  await expect(minutes).toBeFocused();
+  await minutes.fill("90");
+  await page.getByRole("radio", { name: "Heritage" }).check();
+  await expect(page.getByText("1 itinerary found.")).toBeAttached();
+  for (let i = 0; i < 2; i++) {
+    await page.getByRole("button", { name: "View itineraries" }).click();
+    await expect(page.locator("#results")).toBeFocused();
+  }
+});
+test("saved variants, removal focus and return to planner", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const saves = page.locator(".bookmark");
+  await saves.nth(0).click();
+  await saves.nth(1).click();
+  await page.getByRole("button", { name: /Saved plans/ }).click();
+  await expect(
+    page.getByRole("button", { name: /Saved plans/ }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#saved-heading")).toBeFocused();
+  await expect(saves.first()).toHaveAccessibleName(/2 people · Walking/);
+  await expect(page.getByText("Current estimates")).toHaveCount(2);
+  await saves.first().click();
+  await expect(saves.first()).toBeFocused();
+  await saves.first().click();
+  await expect(page.locator("#saved-heading")).toBeFocused();
+  await page.getByRole("button", { name: "Explore itineraries" }).click();
+  await expect(page.locator("#results")).toBeFocused();
+});
+test("two tabs keep both bookmarks and sync later removals", async ({
+  context,
+  page,
+}) => {
+  const other = await context.newPage();
+  await Promise.all([page.goto("/"), other.goto("/")]);
+  await Promise.all([
+    page.locator(".bookmark").nth(0).click(),
+    other.locator(".bookmark").nth(1).click(),
+  ]);
+  for (const tab of [page, other])
+    await expect(
+      tab.getByRole("button", { name: /Saved plans 2/ }),
+    ).toBeVisible();
+  await other.locator(".bookmark").first().click();
+  await expect(
+    page.getByRole("button", { name: /Saved plans 1/ }),
+  ).toBeVisible();
+});
+test("provider failure replaces the loading state", async ({ page }) => {
+  await page.route("**/src/data/provider.ts", (r) =>
+    r.fulfill({
+      contentType: "application/javascript",
+      body: "export const demoProvider={listPlaces:async()=>{throw Error('offline')}}",
+    }),
+  );
+  await page.goto("/");
+  await expect(page.getByRole("alert")).toContainText(
+    "Demo places could not be loaded",
+  );
+  await expect(page.getByText("Loading demo places…")).toHaveCount(0);
+});
+test("theme persists across reload when available and works in memory when storage is denied", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw Error("Unavailable");
+      },
+    });
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+for (const width of [320, 600, 940, 1280])
+  test("open filters fit both themes at " + width + "px", async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await filters(page).click();
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark")
+        await page.getByRole("button", { name: "Dark mode" }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      await expect(page.locator(".card")).toHaveCount(3);
+    }
+  });

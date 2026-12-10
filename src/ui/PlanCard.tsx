@@ -5,12 +5,15 @@ export const money = (v: number) => "₹" + v.toLocaleString("en-IN");
 export function PlanCard({
   plan: p,
   saved,
+  inLibrary = false,
   toggle,
 }: {
   plan: Plan;
   saved: boolean;
+  inLibrary?: boolean;
   toggle: () => void;
 }) {
+  const variant = `${p.group} ${p.group === 1 ? "person" : "people"} · ${p.transport}`;
   return (
     <article className="card">
       <StopPhotos stops={p.stops} theme={p.theme} />
@@ -23,13 +26,15 @@ export function PlanCard({
         <button
           type="button"
           className={"bookmark " + (saved ? "active" : "")}
-          aria-label={(saved ? "Unsave " : "Save ") + p.title}
+          aria-label={(saved ? "Unsave " : "Save ") + p.title + ", " + variant}
           aria-pressed={saved}
           onClick={toggle}
         >
           <Icon name="save" />
         </button>
         <p className="stopnames">{p.stops.map((s) => s.title).join("  ›  ")}</p>
+        <p className="stopnames">{variant}</p>
+        {inLibrary && <small>Current estimates</small>}
         <div className="metrics">
           <span>
             <Icon name="clock" />
@@ -50,8 +55,8 @@ export function PlanCard({
               <li key={s.id}>
                 {i > 0 && (
                   <small>
-                    {p.travel} min by {p.transport.toLowerCase()} from the first
-                    stop
+                    {p.legMinutes} min by {p.transport.toLowerCase()} from the
+                    previous stop
                   </small>
                 )}
                 {s.title} · {s.minutes} min visit
@@ -78,8 +83,10 @@ export function PlanCard({
             {p.stops.length === 2
               ? "Two stops in one neighbourhood"
               : "A short, single-stop option"}{" "}
-            for {p.theme.toLowerCase()}. Fits the time and group budget used to
-            find it.
+            for {p.theme.toLowerCase()}.{" "}
+            {inLibrary
+              ? "Times and costs use the current dataset."
+              : "Fits your time and group budget."}
           </p>
           <h4>Assumptions</h4>
           <p>

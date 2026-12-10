@@ -8,7 +8,7 @@ import {
   validate,
 } from "../planner/planner";
 import type { Inputs, Place, Plan } from "../planner/planner";
-import { readSaved, storeSaved } from "./saved";
+import { readSaved, changeBookmark, savedKey } from "./saved";
 import { DestinationCover, PhotoCredits } from "./Photos";
 import { Icon } from "./Icon";
 import { PlanCard, money } from "./PlanCard";
@@ -22,7 +22,9 @@ const activityIcons = {
 } as const;
 export default function App() {
   const [places, setPlaces] = useState<Place[]>([]);
-  const [ready, setReady] = useState(false);
+  const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
+  const [unavailable, setUnavailable] = useState(0);
+  const [submission, setSubmission] = useState(0);
   const [draft, setDraft] = useState<Inputs>(defaults);
   const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
   const [saved, setSaved] = useState<Plan[]>([]),
@@ -36,36 +38,75 @@ export default function App() {
       .then((rows) => {
         if (!current) return;
         setPlaces(rows);
-        setReady(true);
-        try {
-          setSaved(readSaved(rows));
-        } catch {
-          setNotice("Saved plans could not be loaded from this browser.");
-        }
+        setLoad("ready");
       })
       .catch(() => {
-        if (current)
-          setNotice("Demo places could not be loaded. Refresh to try again.");
+        if (current) setLoad("failed");
       });
     return () => {
       current = false;
     };
   }, []);
-  function update<K extends keyof Inputs>(key: K, value: Inputs[K]) {
-    setDraft({ ...draft, [key]: value });
-    setErrors({ ...errors, [key]: undefined });
+
+  useEffect(() => {
+    if (load !== "ready") return;
+    function refresh() {
+      try {
+        const snapshot = readSaved(places);
+        setSaved(snapshot.plans);
+        setUnavailable(snapshot.unavailable);
+        setNotice("");
+      } catch {
+        setNotice(
+          "Saved plans could not be read. A new save requires a backup of unreadable data first.",
+        );
+      }
+    }
+    function onStorage(event: StorageEvent) {
+      if (event.key === savedKey || event.key === null) refresh();
+    }
+    refresh();
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [load, places]);
+
+  function showLibrary(show: boolean) {
+    setLibrary(show);
+    requestAnimationFrame(() =>
+      document.getElementById(show ? "saved-heading" : "results")?.focus(),
+    );
   }
-  function toggle(p: Plan) {
-    const next = saved.some((x) => x.id === p.id)
-      ? saved.filter((x) => x.id !== p.id)
-      : [...saved, p];
+  function update<K extends keyof Inputs>(key: K, value: Inputs[K]) {
+    const next = { ...draft, [key]: value };
+    setDraft(next);
+    if (errors[key]) setErrors({ ...errors, [key]: validate(next)[key] });
+  }
+  async function toggle(p: Plan) {
+    const index = saved.findIndex((x) => x.id === p.id);
+    const add = index < 0;
     try {
-      storeSaved(next);
-      setSaved(next);
-      setNotice("");
-      setAnnouncement(
-        next.length > saved.length ? "Plan saved." : "Plan removed.",
+      const write = () => changeBookmark(places, p, add);
+      const next = navigator.locks
+        ? await navigator.locks.request(savedKey, write)
+        : write();
+      setSaved(next.plans);
+      setUnavailable(next.unavailable);
+      setNotice(
+        next.backupKey
+          ? "Previous unreadable bookmarks were backed up in this browser under " +
+              next.backupKey
+          : "",
       );
+      setAnnouncement(add ? "Plan saved." : "Plan removed.");
+      if (library && !add)
+        requestAnimationFrame(() => {
+          const buttons =
+            document.querySelectorAll<HTMLButtonElement>(".library .bookmark");
+          (
+            buttons[Math.min(index, buttons.length - 1)] ??
+            document.getElementById("saved-heading")
+          )?.focus();
+        });
     } catch {
       setNotice(
         "This browser could not save the change. Check available storage or browser permissions.",
@@ -79,8 +120,11 @@ export default function App() {
     label: string,
     unit?: string,
   ) => (
-    <label>
-      {label}
+    <div>
+      <label htmlFor={key}>
+        {label}
+        {unit ? " (" + unit + ")" : ""}
+      </label>
       <span className="field">
         <input
           id={key}
@@ -88,6 +132,12 @@ export default function App() {
           inputMode="numeric"
           value={Number.isNaN(draft[key]) ? "" : draft[key]}
           onChange={(e) => update(key, e.target.valueAsNumber)}
+          onBlur={() =>
+            setErrors((current) => ({
+              ...current,
+              [key]: validate(draft)[key],
+            }))
+          }
           aria-invalid={!!errors[key]}
           aria-describedby={errors[key] ? key + "Error" : undefined}
         />
@@ -98,7 +148,7 @@ export default function App() {
           {errors[key]}
         </small>
       )}
-    </label>
+    </div>
   );
   return (
     <>
@@ -107,7 +157,7 @@ export default function App() {
           <a
             className="brand"
             href="#planner"
-            onClick={() => setLibrary(false)}
+            onClick={() => showLibrary(false)}
           >
             <b>
               <Icon name="compass" />
@@ -116,14 +166,16 @@ export default function App() {
           </a>
           <nav aria-label="Main">
             <button
+              aria-current={!library ? "page" : undefined}
               className={!library ? "selected" : ""}
-              onClick={() => setLibrary(false)}
+              onClick={() => showLibrary(false)}
             >
               Planner
             </button>
             <button
+              aria-current={library ? "page" : undefined}
               className={library ? "selected" : ""}
-              onClick={() => setLibrary(true)}
+              onClick={() => showLibrary(true)}
             >
               <Icon name="save" />
               Saved plans <i>{saved.length}</i>
@@ -140,20 +192,35 @@ export default function App() {
         </div>
         {library ? (
           <section className="library">
-            <h2>Saved plans</h2>
+            <h2 id="saved-heading" tabIndex={-1}>
+              Saved plans
+            </h2>
+            {unavailable > 0 && (
+              <p>
+                {unavailable} stored{" "}
+                {unavailable === 1 ? "entry is" : "entries are"} unavailable and
+                preserved in this browser.
+              </p>
+            )}
             <p>Outings saved on this browser.</p>
             {saved.length === 0 ? (
               <div className="empty">
                 <Icon name="save" />
                 <h3>Your saved list is empty</h3>
                 <p>Use the bookmark on an itinerary to keep it here.</p>
-                <button onClick={() => setLibrary(false)}>
+                <button onClick={() => showLibrary(false)}>
                   Explore itineraries
                 </button>
               </div>
             ) : (
               saved.map((p) => (
-                <PlanCard key={p.id} plan={p} saved toggle={() => toggle(p)} />
+                <PlanCard
+                  key={p.id}
+                  plan={p}
+                  saved
+                  inLibrary
+                  toggle={() => toggle(p)}
+                />
               ))
             )}
           </section>
@@ -182,9 +249,7 @@ export default function App() {
                       return;
                     }
 
-                    setAnnouncement(
-                      `${planOutings(places, draft).length} itineraries found.`,
-                    );
+                    setSubmission((n) => n + 1);
                     document.getElementById("results")?.focus();
                   }}
                 >
@@ -250,7 +315,7 @@ export default function App() {
                       </select>
                     </label>
                   </div>
-                  <button className="primary" disabled={!ready}>
+                  <button className="primary" disabled={load !== "ready"}>
                     <Icon name="compass" />
                     View itineraries
                   </button>
@@ -260,11 +325,23 @@ export default function App() {
                 Real Pune locations · Demo prices and travel times.
               </p>
             </aside>
-            <section className="results" id="results" tabIndex={-1}>
+            <section
+              className="results"
+              aria-labelledby="result-heading"
+              id="results"
+              tabIndex={-1}
+            >
               <div className="resulthead">
-                <h2>Your itineraries</h2>
-                <span>
+                <h2 id="result-heading">Your itineraries</h2>
+                <span aria-hidden="true">
                   {plans.length} {plans.length === 1 ? "match" : "matches"}
+                </span>
+              </div>
+              <div role="status" className="sr" aria-atomic="true">
+                <span key={submission}>
+                  {load === "ready" && valid
+                    ? `${plans.length} ${plans.length === 1 ? "itinerary" : "itineraries"} found.`
+                    : ""}
                 </span>
               </div>
               {valid && (
@@ -274,7 +351,11 @@ export default function App() {
                   {draft.group === 1 ? "person" : "people"}
                 </p>
               )}
-              {!ready ? (
+              {load === "failed" ? (
+                <p role="alert">
+                  Demo places could not be loaded. Refresh to try again.
+                </p>
+              ) : load === "loading" ? (
                 <p>Loading demo places…</p>
               ) : !valid ? (
                 <div className="empty">

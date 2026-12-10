@@ -61,3 +61,11 @@ To add another city, provide records with distinct place IDs and a shared route 
 - Walking uses 15 minutes per leg, bus uses 20 minutes and ₹15 per person, and auto-rickshaw uses 10 minutes and ₹60 for each group of up to three passengers per leg.
 - Searches stay in memory. The app never requests device coordinates. Saving writes only demo stop IDs, group size and transport mode to localStorage. Saved totals use the installed dataset when reopened. Clearing browser site data removes saved plans.
 - No account, server or device-to-device sync is involved.
+
+## Bookmarks and compatibility
+
+Each bookmark change merges with the latest browser data. Tabs receive storage updates and use Web Locks when available. Unrecognised entries stay in storage. Before replacing unreadable bookmark data, the app saves the exact original text under a separate backup key and displays that key. If browser storage rejects the backup, the change stops. The six older fictional demo places are available only for reopening existing bookmarks. Saved cards show current estimates for the saved group and transport.
+
+## Browser regression tests
+
+With desktop Google Chrome installed, run `npm ci`, `npm test`, `npm run test:ui` and `npm run build`. Browser tests start a local Vite server on port 5197. They cover form errors, focus, live count text, provider failure, cross-tab bookmarks, theme storage and responsive layouts.

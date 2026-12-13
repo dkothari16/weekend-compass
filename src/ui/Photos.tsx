@@ -1,105 +1,95 @@
 import { useState } from "react";
+import { Dices } from "lucide-react";
 import photos from "../data/photos.json";
 import type { Place } from "../planner/planner";
-import { Icon } from "./Icon";
 
-const widths = {
-  vaishali: 1440,
-  "saras-baug": 1440,
-  goodluck: 1440,
-  "lal-mahal": 1440,
-  "peshwe-park": 1440,
-  "shaniwar-wada": 1440,
-};
-type PhotoId = keyof typeof photos;
-const imagePath = (id: string) => "./photos/" + id + ".jpg";
-const featured = [
-  { id: "lal-mahal", name: "Lal Mahal" },
-  { id: "saras-baug", name: "Saras Baug" },
-  { id: "goodluck", name: "Café Goodluck" },
-];
-
-export function DestinationCover() {
-  const [index, setIndex] = useState(0);
-  const place = featured[index];
+export function DestinationCover({
+  surprise,
+  disabled,
+}: {
+  surprise: () => void;
+  disabled: boolean;
+}) {
   return (
-    <section className="cover" aria-label="Explore Pune">
+    <section className="cover" aria-label="Find a weekend plan">
+      <img
+        className="friends"
+        src="./weekend.webp"
+        alt=""
+        fetchPriority="high"
+      />
       <div className="cover-copy">
-        <span className="cover-location">
-          <Icon name="pin" /> Pune, Maharashtra
-        </span>
         <h1>
-          A weekend <br />
-          in <em>Pune.</em>
+          Where to
+          <br />
+          this <em>weekend?</em>
         </h1>
-        <p>
-          Palace courtyards, garden walks and cafés on FC Road. Pick an outing
-          that fits your day.
-        </p>
+        <button
+          className="surprise"
+          type="button"
+          disabled={disabled}
+          onClick={surprise}
+        >
+          <Dices aria-hidden="true" size={21} /> Surprise me
+        </button>
       </div>
-      <figure className="cover-photo">
-        <img
-          key={place.id}
-          src={imagePath(place.id)}
-          srcSet={`./photos/${place.id}-480.jpg 480w, ${imagePath(place.id)} ${widths[place.id as PhotoId]}w`}
-          sizes="(max-width: 500px) 100vw, (max-width: 1232px) 54vw, 650px"
-          alt={place.name + ", Pune"}
-          fetchPriority="high"
-        />
-        <figcaption>
-          <span aria-live="polite">
-            <small>Featured place</small>
-            <strong>{place.name}</strong>
-          </span>
-          <button
-            type="button"
-            aria-label="Show next featured place"
-            onClick={() => setIndex((index + 1) % featured.length)}
-          >
-            ›
-          </button>
-        </figcaption>
-      </figure>
     </section>
   );
 }
 
-export function StopPhotos({
-  stops,
-  theme,
+export function StopImage({
+  stop,
+  thumbnail = false,
 }: {
-  stops: Place[];
-  theme: string;
+  stop: Place;
+  thumbnail?: boolean;
 }) {
+  if (!Object.hasOwn(photos, stop.id)) return null;
+  return (
+    <img
+      src={`./photos/${stop.id}-480.jpg`}
+      srcSet={
+        thumbnail
+          ? undefined
+          : `./photos/${stop.id}-480.jpg 480w, ./photos/${stop.id}.jpg 1440w`
+      }
+      sizes={
+        thumbnail
+          ? undefined
+          : "(max-width: 599px) 100vw, (max-width: 919px) 50vw, 390px"
+      }
+      alt={thumbnail ? "" : stop.title + ", " + stop.city}
+      loading={thumbnail ? "eager" : "lazy"}
+    />
+  );
+}
+
+export function StopPhotos({ stops }: { stops: Place[] }) {
   const [index, setIndex] = useState(0);
   const stop = stops[index] ?? stops[0];
   if (!Object.hasOwn(photos, stop.id))
     return <div className="legacy-photo">Saved demo outing</div>;
+  if (stops.length === 1)
+    return (
+      <div className="stop-photo">
+        <StopImage stop={stop} />
+      </div>
+    );
+  const next = (index + 1) % stops.length;
   return (
-    <figure className="stop-photo">
-      <img
-        src={imagePath(stop.id)}
-        srcSet={`./photos/${stop.id}-480.jpg 480w, ${imagePath(stop.id)} ${widths[stop.id as PhotoId]}w`}
-        sizes="(max-width: 600px) 100vw, (max-width: 940px) 50vw, 390px"
-        alt={stop.title + ", Pune"}
-        loading="lazy"
-      />
-      <span className="photo-theme">{theme}</span>
-      <figcaption>
-        <span aria-live="polite">{stop.title}</span>
-        {stops.length > 1 && (
-          <button
-            type="button"
-            aria-label={
-              "Show photo of " + stops[(index + 1) % stops.length].title
-            }
-            onClick={() => setIndex((index + 1) % stops.length)}
-          >
-            {index + 1} / {stops.length}　›
-          </button>
-        )}
-      </figcaption>
-    </figure>
+    <button
+      className="stop-photo"
+      type="button"
+      aria-label={`Showing ${stop.title}. Show photo of ${stops[next].title}`}
+      onClick={() => setIndex(next)}
+    >
+      <StopImage key={stop.id} stop={stop} />
+      <span className="dots" aria-hidden="true">
+        {stops.map((place, i) => (
+          <i key={place.id} className={i === index ? "current" : ""} />
+        ))}
+      </span>
+    </button>
   );
 }
 
@@ -108,18 +98,16 @@ export function PhotoCredits() {
     <details className="credits">
       <summary>Photo credits</summary>
       <p>
-        Photographs from Wikimedia Commons, resized and displayed with crops.
+        Location photographs from Wikimedia Commons, resized and displayed with
+        crops. The cover collage is AI-generated.
       </p>
       <ul>
-        {(Object.keys(photos) as PhotoId[]).map((id) => {
-          const photo = photos[id];
-          return (
-            <li key={id}>
-              <a href={photo.source}>{photo.title.slice(5)}</a> · {photo.author}{" "}
-              · <a href={photo.url}>{photo.license}</a>
-            </li>
-          );
-        })}
+        {Object.entries(photos).map(([id, photo]) => (
+          <li key={id}>
+            <a href={photo.source}>{photo.title.slice(5)}</a> · {photo.author} ·{" "}
+            <a href={photo.url}>{photo.license}</a>
+          </li>
+        ))}
       </ul>
     </details>
   );

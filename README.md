@@ -1,6 +1,6 @@
 # Weekend Compass
 
-A mobile-friendly outing planner built with React, Vite, TypeScript and plain CSS. Six real Pune locations have locally bundled photographs. Source, photographer and license links appear under Photo credits. All prices and travel times are illustrative.
+A mobile-friendly outing planner built with React, Vite, TypeScript and plain CSS. Six real Pune locations have locally bundled photographs. Source, photographer and license links appear under Photo credits. All prices and travel times are illustrative. The student cover is an AI-generated collage. The app bundles its fonts and icons for local use.
 
 ## Open the bundled copy with VS Code Live Server
 
@@ -29,13 +29,21 @@ npm run preview
 
 The build type-checks the source and writes the static site to `dist/`. No environment variables, API keys or accounts are required.
 
+## Make a plan with friends
+
+- Tap **Edit filters** or the sliders icon. Use the plus and minus controls to set your group size, including yourself.
+- **1-hour break** sets a 60-minute limit. **₹100 each** sets the group budget using the current headcount. Tap it again after changing the group size to recalculate. **Free plans** sets the budget to ₹0. Each shortcut keeps the other limits.
+- Select **Surprise me** for a random matching outing. **Pick another plan** appears when there are alternatives.
+- Select **Copy plan** in the itinerary to paste the stops, time and estimated split into a group chat. If clipboard access is unavailable, the app displays selectable text.
+- The planner uses the full group total for the budget check. It shows equal shares rounded to two decimal places.
+
 ## Try a boundary case
 
-Open Customize your outing and choose Pune, Heritage, Walking, two people, 90 minutes and ₹130. Shaniwar Wada and Lal Mahal take 40 and 35 minutes, with a 15-minute walk. Their demo entry fees are ₹25 and ₹40 per person, so two people use the entire budget. Change the time to 89 minutes to see a one-stop alternative. A ₹0 budget can still find Saras Baug with the Outdoors preference.
+Choose Heritage under Plans for you. Open Edit filters and set Pune, Walking, two people, 90 minutes and ₹130. Shaniwar Wada and Lal Mahal take 40 and 35 minutes, with a 15-minute walk. Their demo entry fees are ₹25 and ₹40 per person, so two people use the entire budget. Change the time to 89 minutes to see a one-stop alternative. A ₹0 budget can still find Saras Baug with the Outdoors preference.
 
 Activity chips and numeric fields update matching routes as you edit. View itineraries moves keyboard focus to the results. The moon/sun switch in the header changes the theme. The first visit follows the device appearance, and a manual choice is remembered in this browser.
 
-The bookmark on a card adds it to Saved plans. Press it again to remove it. Expand Itinerary details to see each stop, the group bill, travel assumptions and the selection reason.
+The bookmark on a card adds it to Saved plans. Press it again to remove it. Select View plan to see each stop, the group bill, travel assumptions and the selection reason. Tap a card photo to see the next stop.
 
 ## How the code fits together
 
@@ -44,7 +52,9 @@ The bookmark on a card adds it to Saved plans. Press it again to remove it. Expa
 | src/data/pune.json     | Demo places in suggested visiting order, with per-person entry and food costs |
 | src/data/provider.ts   | Asynchronous interface that supplies places to the app                        |
 | src/planner/planner.ts | Input validation, group pricing, travel estimates and route selection         |
-| src/ui/App.tsx         | Search form, validation feedback, results and empty states                    |
+| src/ui/App.tsx         | Navigation, saved plans, results and empty states                             |
+| src/ui/Filters.tsx     | Activity filters, student shortcuts and input validation                      |
+| src/ui/CopyPlan.tsx    | Group chat text and clipboard fallback                                        |
 | src/ui/PlanCard.tsx    | Itinerary details, assumptions and bookmark controls                          |
 | src/ui/saved.ts        | Browser-local bookmarks, with validation when reading                         |
 | src/ui/style.css       | Responsive layout, typography and focus styles                                |

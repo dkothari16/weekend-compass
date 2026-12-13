@@ -1,36 +1,36 @@
 import { useEffect, useState } from "react";
-import { demoProvider } from "../data/provider";
 import {
-  defaults,
-  modes,
-  planOutings,
-  themes,
-  validate,
-} from "../planner/planner";
+  Bookmark,
+  ChevronDown,
+  MapPin,
+  Map,
+  Compass,
+  Info,
+  Sparkles,
+} from "lucide-react";
+import { demoProvider } from "../data/provider";
+import { defaults, planOutings, validate } from "../planner/planner";
 import type { Inputs, Place, Plan } from "../planner/planner";
 import { readSaved, changeBookmark, savedKey } from "./saved";
 import { DestinationCover, PhotoCredits } from "./Photos";
-import { Icon } from "./Icon";
-import { PlanCard, money } from "./PlanCard";
-
+import { PlanCard, PlanDialog } from "./PlanCard";
+import { Filters, Activities } from "./Filters";
 import { ThemeSwitch } from "./ThemeSwitch";
-const activityIcons = {
-  Anything: "compass",
-  Heritage: "arch",
-  Outdoors: "tree",
-  Food: "cafe",
-} as const;
+
 export default function App() {
   const [places, setPlaces] = useState<Place[]>([]);
   const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
   const [unavailable, setUnavailable] = useState(0);
   const [submission, setSubmission] = useState(0);
   const [draft, setDraft] = useState<Inputs>(defaults);
-  const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
-  const [saved, setSaved] = useState<Plan[]>([]),
-    [library, setLibrary] = useState(false);
-  const [notice, setNotice] = useState(""),
-    [announcement, setAnnouncement] = useState("");
+  const [saved, setSaved] = useState<Plan[]>([]);
+  const [library, setLibrary] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [announcement, setAnnouncement] = useState("");
+  const [selection, setSelection] = useState<{
+    plan: Plan;
+    random: boolean;
+  } | null>(null);
   useEffect(() => {
     let current = true;
     demoProvider
@@ -73,14 +73,21 @@ export default function App() {
   function showLibrary(show: boolean) {
     setLibrary(show);
     requestAnimationFrame(() =>
-      document.getElementById(show ? "saved-heading" : "results")?.focus(),
+      document
+        .getElementById(show ? "saved-heading" : "results")
+        ?.focus({ preventScroll: true }),
     );
   }
-  function update<K extends keyof Inputs>(key: K, value: Inputs[K]) {
-    const next = { ...draft, [key]: value };
-    setDraft(next);
-    if (errors[key]) setErrors({ ...errors, [key]: validate(next)[key] });
+
+  function editField(field: string) {
+    setLibrary(false);
+    requestAnimationFrame(() => {
+      const panel = document.querySelector<HTMLDetailsElement>(".filters");
+      if (panel) panel.open = true;
+      document.getElementById(field)?.focus();
+    });
   }
+
   async function toggle(p: Plan) {
     const index = saved.findIndex((x) => x.id === p.id);
     const add = index < 0;
@@ -98,7 +105,8 @@ export default function App() {
           : "",
       );
       setAnnouncement(add ? "Plan saved." : "Plan removed.");
-      if (library && !add)
+      if (library && !add) {
+        setSelection(null);
         requestAnimationFrame(() => {
           const buttons =
             document.querySelectorAll<HTMLButtonElement>(".library .bookmark");
@@ -107,6 +115,7 @@ export default function App() {
             document.getElementById("saved-heading")
           )?.focus();
         });
+      }
     } catch {
       setNotice(
         "This browser could not save the change. Check available storage or browser permissions.",
@@ -114,42 +123,32 @@ export default function App() {
     }
   }
   const plans = planOutings(places, draft);
-  const valid = Object.keys(validate(draft)).length === 0;
-  const numberField = (
-    key: "minutes" | "budget" | "group",
-    label: string,
-    unit?: string,
-  ) => (
-    <div>
-      <label htmlFor={key}>
-        {label}
-        {unit ? " (" + unit + ")" : ""}
-      </label>
-      <span className="field">
-        <input
-          id={key}
-          type="number"
-          inputMode="numeric"
-          value={Number.isNaN(draft[key]) ? "" : draft[key]}
-          onChange={(e) => update(key, e.target.valueAsNumber)}
-          onBlur={() =>
-            setErrors((current) => ({
-              ...current,
-              [key]: validate(draft)[key],
-            }))
-          }
-          aria-invalid={!!errors[key]}
-          aria-describedby={errors[key] ? key + "Error" : undefined}
-        />
-        {unit && <span>{unit}</span>}
-      </span>
-      {errors[key] && (
-        <small className="error" id={key + "Error"}>
-          {errors[key]}
-        </small>
-      )}
-    </div>
-  );
+  const firstError = Object.keys(validate(draft))[0];
+  function surprise() {
+    const choices = plans.filter((p) => p.id !== selection?.plan.id);
+    if (choices.length === 0) return;
+    setSelection({
+      plan: choices[Math.floor(Math.random() * choices.length)],
+      random: true,
+    });
+  }
+  function renderCards(items: Plan[]) {
+    return (
+      <div className="deck">
+        {items.map((p) => (
+          <PlanCard
+            key={p.id}
+            plan={p}
+            inLibrary={library}
+            saved={saved.some((x) => x.id === p.id)}
+            toggle={() => toggle(p)}
+            open={() => setSelection({ plan: p, random: false })}
+          />
+        ))}
+      </div>
+    );
+  }
+
   return (
     <>
       <header>
@@ -157,44 +156,65 @@ export default function App() {
           <a
             className="brand"
             href="#planner"
+            aria-label="Weekend Compass"
             onClick={() => showLibrary(false)}
           >
-            <b>
-              <Icon name="compass" />
-            </b>
-            Weekend Compass
+            <span className="brand-mark">
+              <Compass size={30} strokeWidth={2.2} />
+            </span>
+            <span>
+              Weekend <b>Compass</b>
+            </span>
           </a>
           <nav aria-label="Main">
             <button
               aria-current={!library ? "page" : undefined}
-              className={!library ? "selected" : ""}
               onClick={() => showLibrary(false)}
             >
-              Planner
+              <Map size={19} />
+              Explore
             </button>
             <button
+              aria-label={"Saved plans " + saved.length}
               aria-current={library ? "page" : undefined}
-              className={library ? "selected" : ""}
               onClick={() => showLibrary(true)}
             >
-              <Icon name="save" />
-              Saved plans <i>{saved.length}</i>
+              <Bookmark size={18} />
+              Saved<span className="nav-tail"> plans</span>
+              <span className="count">{saved.length}</span>
+            </button>
+          </nav>
+          <div className="tools">
+            <button
+              className="location"
+              aria-label={
+                "Edit city or area, " + (draft.location.trim() || "Pune")
+              }
+              onClick={() => editField("area")}
+            >
+              <MapPin size={18} />
+              <span>{draft.location.trim() || "Pune"}</span>
+              <ChevronDown size={15} />
             </button>
             <ThemeSwitch />
-          </nav>
+          </div>
         </div>
       </header>
       <main id="planner">
-        <DestinationCover />
-        {notice && <p role="alert">{notice}</p>}
+        {notice && !selection && (
+          <p className="notice" role="alert">
+            {notice}
+          </p>
+        )}
         <div className="sr" role="status">
           {announcement}
         </div>
         {library ? (
           <section className="library">
-            <h2 id="saved-heading" tabIndex={-1}>
+            <h1 id="saved-heading" tabIndex={-1}>
               Saved plans
-            </h2>
+            </h1>
+            <p>Bookmarked on this browser · Demo estimates</p>
             {unavailable > 0 && (
               <p>
                 {unavailable} stored{" "}
@@ -202,195 +222,88 @@ export default function App() {
                 preserved in this browser.
               </p>
             )}
-            <p>Outings saved on this browser.</p>
             {saved.length === 0 ? (
               <div className="empty">
-                <Icon name="save" />
-                <h3>Your saved list is empty</h3>
-                <p>Use the bookmark on an itinerary to keep it here.</p>
-                <button onClick={() => showLibrary(false)}>
+                <Bookmark />
+                <h2>Save an outing for later</h2>
+                <p>Tap the bookmark on a plan to keep it here.</p>
+                <button className="primary" onClick={() => showLibrary(false)}>
                   Explore itineraries
                 </button>
               </div>
             ) : (
-              saved.map((p) => (
-                <PlanCard
-                  key={p.id}
-                  plan={p}
-                  saved
-                  inLibrary
-                  toggle={() => toggle(p)}
-                />
-              ))
+              renderCards(saved)
             )}
           </section>
         ) : (
-          <div className="workspace">
-            <aside>
-              <details className="filters">
-                <summary>
-                  <span>
-                    <Icon name="sliders" />
-                    Customize your outing
-                  </span>
-                  <small>
-                    {draft.location.trim() || "Pune"} · {draft.transport}
-                  </small>
-                </summary>
-                <form
-                  noValidate
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const issues = validate(draft);
-                    setErrors(issues);
-                    const first = Object.keys(issues)[0];
-                    if (first) {
-                      document.getElementById(first)?.focus();
-                      return;
-                    }
-
-                    setSubmission((n) => n + 1);
-                    document.getElementById("results")?.focus();
-                  }}
-                >
-                  <label>
-                    City or area <span className="optional">optional</span>
-                    <span className="field">
-                      <Icon name="pin" />
-                      <input
-                        list="areas"
-                        placeholder="Pune"
-                        value={draft.location}
-                        onChange={(e) => update("location", e.target.value)}
-                      />
-                    </span>
-                  </label>
-                  <datalist id="areas">
-                    {["Pune", ...new Set(places.map((s) => s.area))].map(
-                      (s) => (
-                        <option key={s}>{s}</option>
-                      ),
-                    )}
-                  </datalist>
-                  <div className="two">
-                    {numberField("minutes", "Available time", "min")}
-                    {numberField("budget", "Group budget", "₹")}
-                  </div>
-                  <fieldset className="activities">
-                    <legend>Activity preference</legend>
-                    <div>
-                      {themes.map((t) => (
-                        <label key={t}>
-                          <input
-                            type="radio"
-                            name="activity"
-                            value={t}
-                            checked={draft.preference === t}
-                            onChange={() => update("preference", t)}
-                          />
-                          <span>
-                            <Icon name={activityIcons[t]} />
-                            {t}
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                  <div className="two">
-                    {numberField("group", "Group size")}
-                    <label>
-                      Transport
-                      <select
-                        value={draft.transport}
-                        onChange={(e) =>
-                          update(
-                            "transport",
-                            e.target.value as Inputs["transport"],
-                          )
-                        }
-                      >
-                        {modes.map((t) => (
-                          <option key={t}>{t}</option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-                  <button className="primary" disabled={load !== "ready"}>
-                    <Icon name="compass" />
-                    View itineraries
-                  </button>
-                </form>
-              </details>
-              <p className="dataset">
-                Real Pune locations · Demo prices and travel times.
-              </p>
-            </aside>
+          <>
+            <div className="planner-panel">
+              <DestinationCover surprise={surprise} disabled={!plans.length} />
+              <Filters
+                ready={load === "ready"}
+                draft={draft}
+                change={setDraft}
+                areas={["Pune", ...new Set(places.map((p) => p.area))]}
+                submit={() => {
+                  setSubmission((n) => n + 1);
+                  document.getElementById("results")?.focus();
+                }}
+              />
+            </div>
             <section
-              className="results"
-              aria-labelledby="result-heading"
               id="results"
+              aria-labelledby="result-heading"
               tabIndex={-1}
             >
               <div className="resulthead">
-                <h2 id="result-heading">Your itineraries</h2>
-                <span aria-hidden="true">
-                  {plans.length} {plans.length === 1 ? "match" : "matches"}
-                </span>
+                <h2 id="result-heading">
+                  Plans for you <Sparkles size={24} aria-hidden="true" />
+                </h2>
+                <Activities
+                  value={draft.preference}
+                  select={(preference) => setDraft({ ...draft, preference })}
+                />
               </div>
               <div role="status" className="sr" aria-atomic="true">
                 <span key={submission}>
-                  {load === "ready" && valid
+                  {load === "ready" && !firstError
                     ? `${plans.length} ${plans.length === 1 ? "itinerary" : "itineraries"} found.`
                     : ""}
                 </span>
               </div>
-              {valid && (
-                <p className="criteria">
-                  {draft.location.trim() || "Pune"} · {draft.minutes} min ·{" "}
-                  {money(draft.budget)} budget · {draft.group}{" "}
-                  {draft.group === 1 ? "person" : "people"}
-                </p>
-              )}
               {load === "failed" ? (
                 <p role="alert">
                   Demo places could not be loaded. Refresh to try again.
                 </p>
               ) : load === "loading" ? (
                 <p>Loading demo places…</p>
-              ) : !valid ? (
+              ) : firstError ? (
                 <div className="empty">
                   <h3>Check your outing details</h3>
                   <p>
                     Enter a valid time, budget and group size to see matching
                     plans.
                   </p>
+                  <button onClick={() => editField(firstError)}>
+                    Edit details
+                  </button>
                 </div>
               ) : plans.length ? (
-                <div className="deck">
-                  {plans.map((p) => (
-                    <PlanCard
-                      key={p.id}
-                      plan={p}
-                      saved={saved.some((x) => x.id === p.id)}
-                      toggle={() => toggle(p)}
-                    />
-                  ))}
-                </div>
+                renderCards(plans)
               ) : (
                 <div className="empty">
-                  <Icon name="route" />
+                  <MapPin />
                   <h3>No outings fit this search</h3>
                   <p>
-                    Try Pune, Old City, Saras Baug or Deccan. Pick “Anything”
-                    for more options, allow more time or increase the group
-                    budget.
+                    Try Pune, Old City, Saras Baug or Deccan. Select All plans,
+                    allow more time or increase the group budget.
                   </p>
                   <button
+                    className="primary"
                     onClick={() => {
                       setDraft(defaults);
-
-                      setErrors({});
                       setAnnouncement("Pune demo itineraries restored.");
+                      document.getElementById("results")?.focus();
                     }}
                   >
                     Show Pune demo plans
@@ -398,12 +311,28 @@ export default function App() {
                 </div>
               )}
             </section>
-          </div>
+          </>
         )}
       </main>
       <footer>
-        Weekend Compass <PhotoCredits />
+        <span>
+          <Info size={15} />
+          Pune demo · Prices and times are estimates
+        </span>
+        <PhotoCredits />
       </footer>
+      {selection && (
+        <PlanDialog
+          plan={selection.plan}
+          saved={saved.some((p) => p.id === selection.plan.id)}
+          inLibrary={library}
+          toggle={() => toggle(selection.plan)}
+          close={() => setSelection(null)}
+          notice={notice}
+          random={selection.random}
+          roll={plans.length > 1 ? surprise : undefined}
+        />
+      )}
     </>
   );
 }

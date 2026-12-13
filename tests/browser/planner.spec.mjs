@@ -20,6 +20,7 @@ test("field-level descriptions, input focus and live match counts", async ({
   await page.getByRole("radio", { name: "Heritage" }).check();
   await expect(page.getByText("1 itinerary found.")).toBeAttached();
   for (let i = 0; i < 2; i++) {
+    if (i > 0) await filters(page).click();
     await page.getByRole("button", { name: "View itineraries" }).click();
     await expect(page.locator("#results")).toBeFocused();
   }
@@ -110,3 +111,42 @@ for (const width of [320, 600, 940, 1280])
       await expect(page.locator(".card")).toHaveCount(3);
     }
   });
+
+test("student shortcuts set group limits and surprise picks respect them", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await filters(page).click();
+  await page.getByRole("button", { name: "Add one person" }).click();
+  await page.getByRole("button", { name: "₹100 each" }).click();
+  await expect(page.getByLabel("Group budget (₹)")).toHaveValue("300");
+  await page.getByRole("button", { name: "1-hour break" }).click();
+  await expect(page.getByLabel("Available time (min)")).toHaveValue("60");
+  await page.getByRole("button", { name: "Free plans" }).click();
+  await expect(page.getByRole("article")).toHaveCount(1);
+  const surprise = page.getByRole("button", { name: "Surprise me" });
+  await surprise.click();
+  await expect(page.getByRole("dialog", { name: "Saras Baug" })).toBeVisible();
+  await expect(page.getByText("Pick another plan")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(surprise).toBeFocused();
+});
+
+test("reroll changes the outing, and denied clipboard access gives a manual copy", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Surprise me" }).click();
+  const title = page.getByRole("dialog").getByRole("heading", { level: 2 });
+  const first = await title.innerText();
+  await page.getByRole("button", { name: "Pick another plan" }).click();
+  await expect(title).not.toHaveText(first);
+  await page.getByRole("button", { name: "Copy plan" }).click();
+  const message = page.getByRole("textbox", { name: /group chat/ });
+  await expect(message).toHaveValue(/per person/);
+  await expect(message).toHaveValue(/Demo estimates/);
+  await expect(message).toBeFocused();
+});

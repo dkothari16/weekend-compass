@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Icon } from "./Icon";
+import { Sun, Moon } from "lucide-react";
 
 const key = "weekend-compass.appearance";
 type Theme = "light" | "dark";
@@ -42,7 +42,7 @@ export function ThemeSwitch() {
         }
       }}
     >
-      <Icon name={theme === "dark" ? "sun" : "moon"} />
+      {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
     </button>
   );
 }

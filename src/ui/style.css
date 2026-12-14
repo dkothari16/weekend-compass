@@ -1595,3 +1595,72 @@ dialog::backdrop {
     padding-inline: 14px;
   }
 }
+
+.vote-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: var(--soft);
+  border-radius: 18px;
+}
+.vote-strip > svg,
+.vote-option b {
+  color: var(--accent);
+}
+.vote-strip > div {
+  flex: 1 1 280px;
+}
+.vote-strip p,
+.vote-sheet p,
+.vote-sheet small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.vote-sheet {
+  padding: 24px;
+}
+.vote-sheet h2 {
+  margin: 12px 0;
+}
+.vote-sheet small {
+  display: block;
+  margin-top: 20px;
+}
+.vote-close {
+  float: right;
+}
+.vote-option,
+.vote-sheet .primary {
+  width: 100%;
+  margin-top: 14px;
+}
+.vote-option {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--control);
+  font-size: 0.9rem;
+}
+.vote-option img {
+  width: 22%;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.vote-option strong {
+  font-size: 1rem;
+}
+.vote-option b {
+  display: block;
+}
+.vote-option[data-winner="true"],
+.vote-option:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}

@@ -1,0 +1,1739 @@
+{
+  "trips": [
+    {
+      "id": 1,
+      "title": "FC Road treasure hunt",
+      "mode": "Walk",
+      "area": "JM Road",
+      "start": "10:00",
+      "end": "12:30",
+      "minutes": 150,
+      "travel": 40,
+      "fee": 0,
+      "food": 600,
+      "fare": 0,
+      "total": 600,
+      "extra": "",
+      "notes": "Browse the stalls without buying anything. If the branch pin adds a long loop, eat closer to Deccan instead.",
+      "tip": "Roopali on FC Road has the same listed spend. Check the extra walking time.",
+      "steps": [
+        {
+          "id": "A4",
+          "name": "Pataleshwar Cave Temple",
+          "time": "10:00",
+          "end": "10:40",
+          "minutes": 40,
+          "transfer": 0
+        },
+        {
+          "id": "C2",
+          "name": "Café Ocean",
+          "time": "11:00",
+          "end": "11:30",
+          "minutes": 30,
+          "transfer": 20
+        },
+        {
+          "id": "B1",
+          "name": "Hong Kong Lane",
+          "time": "11:50",
+          "end": "12:30",
+          "minutes": 40,
+          "transfer": 20
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Old City tea trail",
+      "mode": "Walk",
+      "area": "Old City",
+      "start": "09:30",
+      "end": "11:30",
+      "minutes": 120,
+      "travel": 45,
+      "fee": 0,
+      "food": 200,
+      "fare": 0,
+      "total": 200,
+      "extra": "",
+      "notes": "Meet outside the fort for a sketch challenge. Going inside changes both the ticket budget and the timing.",
+      "tip": "If the tea shop is out of the way, skip it. Keep market purchases separate.",
+      "steps": [
+        {
+          "id": "X1",
+          "name": "Shaniwar Wada",
+          "time": "09:30",
+          "end": "09:55",
+          "minutes": 25,
+          "transfer": 0
+        },
+        {
+          "id": "C1",
+          "name": "Yewale Amruttulya",
+          "time": "10:15",
+          "end": "10:30",
+          "minutes": 15,
+          "transfer": 20
+        },
+        {
+          "id": "B3",
+          "name": "Tulsi Baug Ganpati",
+          "time": "10:55",
+          "end": "11:30",
+          "minutes": 35,
+          "transfer": 25
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Camp on a small budget",
+      "mode": "Walk",
+      "area": "Camp",
+      "start": "11:00",
+      "end": "13:05",
+      "minutes": 125,
+      "travel": 30,
+      "fee": 0,
+      "food": 1000,
+      "fare": 0,
+      "total": 1000,
+      "extra": "",
+      "notes": "Compare market finds, stop for a sandwich and take bakery treats home. The estimate includes both food stops.",
+      "tip": "Drop Kayani to save INR 400 for four and 30 minutes. Check trading days first.",
+      "steps": [
+        {
+          "id": "B2",
+          "name": "Fashion Street",
+          "time": "11:00",
+          "end": "11:50",
+          "minutes": 50,
+          "transfer": 0
+        },
+        {
+          "id": "C14",
+          "name": "Marz-O-Rin",
+          "time": "12:05",
+          "end": "12:35",
+          "minutes": 30,
+          "transfer": 15
+        },
+        {
+          "id": "C15",
+          "name": "Kayani Bakery",
+          "time": "12:50",
+          "end": "13:05",
+          "minutes": 15,
+          "transfer": 15
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Breakfast by the river",
+      "mode": "Walk",
+      "area": "Bund Garden",
+      "start": "08:00",
+      "end": "09:35",
+      "minutes": 95,
+      "travel": 25,
+      "fee": 0,
+      "food": 400,
+      "fare": 0,
+      "total": 400,
+      "extra": "",
+      "notes": "Try sketching one view each, then compare sketches over breakfast. Check the walking route from the open gate.",
+      "tip": "If there is a queue, keep the walk and make breakfast optional.",
+      "steps": [
+        {
+          "id": "B9",
+          "name": "Bund Garden",
+          "time": "08:00",
+          "end": "08:40",
+          "minutes": 40,
+          "transfer": 0
+        },
+        {
+          "id": "C17",
+          "name": "Vohuman Café",
+          "time": "09:05",
+          "end": "09:35",
+          "minutes": 30,
+          "transfer": 25
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Two gardens in one afternoon",
+      "mode": "Cab",
+      "area": "Koregaon Park",
+      "start": "13:30",
+      "end": "16:30",
+      "minutes": 180,
+      "travel": 45,
+      "fee": 0,
+      "food": 1400,
+      "fare": 500,
+      "total": 1900,
+      "extra": "",
+      "notes": "Have pastries before the second park. The proposed arrival falls in the listed 3–6 pm window. Eat outside the park.",
+      "tip": "Check the entrance and opening board. If closed, end the outing at the café.",
+      "steps": [
+        {
+          "id": "B9",
+          "name": "Bund Garden",
+          "time": "13:30",
+          "end": "14:10",
+          "minutes": 40,
+          "transfer": 0
+        },
+        {
+          "id": "C19",
+          "name": "French Window",
+          "time": "14:35",
+          "end": "15:20",
+          "minutes": 45,
+          "transfer": 25
+        },
+        {
+          "id": "B10",
+          "name": "Osho Teerth Park",
+          "time": "15:40",
+          "end": "16:30",
+          "minutes": 50,
+          "transfer": 20
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Taljai to cricket history",
+      "mode": "Cab",
+      "area": "Sahakar Nagar",
+      "start": "08:00",
+      "end": "12:00",
+      "minutes": 240,
+      "travel": 50,
+      "fee": 800,
+      "food": 2000,
+      "fare": 600,
+      "total": 3400,
+      "extra": "GST",
+      "notes": "Take a morning walk, pause for drinks and pick a favourite cricket story. Check forest access and the museum’s tax-inclusive price.",
+      "tip": "The Satara Road stop is optional. If the café is a detour, get a direct ride after the walk.",
+      "steps": [
+        {
+          "id": "B7",
+          "name": "Taljai Hills",
+          "time": "08:00",
+          "end": "09:20",
+          "minutes": 80,
+          "transfer": 0
+        },
+        {
+          "id": "C42",
+          "name": "Café Coffee Day",
+          "time": "09:45",
+          "end": "10:20",
+          "minutes": 35,
+          "transfer": 25
+        },
+        {
+          "id": "A1",
+          "name": "Blades of Glory Cricket Museum",
+          "time": "10:45",
+          "end": "12:00",
+          "minutes": 75,
+          "transfer": 25
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Books and a Marathi play",
+      "mode": "Walk",
+      "area": "Kothrud",
+      "start": "14:30",
+      "end": "18:10",
+      "minutes": 220,
+      "travel": 20,
+      "fee": null,
+      "food": 1200,
+      "fare": 0,
+      "total": 1200,
+      "extra": "show tickets",
+      "notes": "Example only. Arrive at 15.50 for a hypothetical 16.10 curtain and two-hour performance. Choose a real show and rebuild the times.",
+      "tip": "Check the age guidance, language, tickets and any book café cover charge before booking.",
+      "steps": [
+        {
+          "id": "C9",
+          "name": "Waari Book Café",
+          "time": "14:30",
+          "end": "15:30",
+          "minutes": 60,
+          "transfer": 0
+        },
+        {
+          "id": "B4",
+          "name": "Yashwantrao Chavan theatre",
+          "time": "15:50",
+          "end": "18:10",
+          "minutes": 140,
+          "transfer": 20
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "A Friday under the stars",
+      "mode": "Cab",
+      "area": "Aundh",
+      "start": "16:30",
+      "end": "20:15",
+      "minutes": 225,
+      "travel": 35,
+      "fee": 0,
+      "food": 1200,
+      "fare": 300,
+      "total": 1500,
+      "extra": "",
+      "notes": "Winter example for an assigned 18.00 session. Arrive early at the confirmed campus gate. Wait for IUCAA to accept your registration.",
+      "tip": "A cancelled session means the café alone. Never promise a telescope view or a walk-in place.",
+      "steps": [
+        {
+          "id": "C33",
+          "name": "Café Old Skool",
+          "time": "16:30",
+          "end": "17:10",
+          "minutes": 40,
+          "transfer": 0
+        },
+        {
+          "id": "A2",
+          "name": "IUCAA Friday Skywatch",
+          "time": "17:45",
+          "end": "20:15",
+          "minutes": 150,
+          "transfer": 35
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Experiments and a mall break",
+      "mode": "Cab",
+      "area": "PCMC",
+      "start": "10:00",
+      "end": "14:50",
+      "minutes": 290,
+      "travel": 50,
+      "fee": 320,
+      "food": 1000,
+      "fare": 500,
+      "total": 1820,
+      "extra": "",
+      "notes": "Weekend park-only tickets for four visitors over 12. Skip paid mall activities. Leave the planetarium for a separate ticket and slot.",
+      "tip": "If Morwadi is a detour, eat at Tea Post inside the mall instead. Listed food cost is unchanged.",
+      "steps": [
+        {
+          "id": "A3",
+          "name": "PCMC Science Park",
+          "time": "10:00",
+          "end": "12:20",
+          "minutes": 140,
+          "transfer": 0
+        },
+        {
+          "id": "C37",
+          "name": "Café Day Dreamer",
+          "time": "12:40",
+          "end": "13:20",
+          "minutes": 40,
+          "transfer": 20
+        },
+        {
+          "id": "B8",
+          "name": "Elpro City Square",
+          "time": "13:50",
+          "end": "14:50",
+          "minutes": 60,
+          "transfer": 30
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Hill walk and a late breakfast",
+      "mode": "Cab",
+      "area": "Vetal Tekdi",
+      "start": "07:30",
+      "end": "10:00",
+      "minutes": 150,
+      "travel": 30,
+      "fee": 0,
+      "food": 1000,
+      "fare": 300,
+      "total": 1300,
+      "extra": "",
+      "notes": "Choose an authorised entrance and agree on the pickup point before walking. Allow extra time if the group turns back early.",
+      "tip": "Use only the café if rain or access restrictions rule out the walk.",
+      "steps": [
+        {
+          "id": "B5",
+          "name": "Vetal Tekdi",
+          "time": "07:30",
+          "end": "08:55",
+          "minutes": 85,
+          "transfer": 0
+        },
+        {
+          "id": "C11",
+          "name": "Irani Café",
+          "time": "09:25",
+          "end": "10:00",
+          "minutes": 35,
+          "transfer": 30
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Birds, books and Aundh",
+      "mode": "Cab",
+      "area": "Pashan",
+      "start": "09:00",
+      "end": "13:00",
+      "minutes": 240,
+      "travel": 60,
+      "fee": null,
+      "food": null,
+      "fare": 550,
+      "total": 550,
+      "extra": "lake access, café order",
+      "notes": "Bring binoculars, browse the bookshop and finish at the mall. Confirm the bookstore opening time, lake entrance and café menu first.",
+      "tip": "If the bookstore is closed, head to the mall. Check the price at Third Wave before ordering.",
+      "steps": [
+        {
+          "id": "B6",
+          "name": "Pashan Lake",
+          "time": "09:00",
+          "end": "10:10",
+          "minutes": 70,
+          "transfer": 0
+        },
+        {
+          "id": "C31",
+          "name": "Pagdandi Bookstore & Coffee",
+          "time": "10:40",
+          "end": "11:40",
+          "minutes": 60,
+          "transfer": 30
+        },
+        {
+          "id": "X3",
+          "name": "Westend Mall",
+          "time": "12:10",
+          "end": "13:00",
+          "minutes": 50,
+          "transfer": 30
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Palace grounds to Kalyani Nagar",
+      "mode": "Cab",
+      "area": "Kalyani Nagar",
+      "start": "14:30",
+      "end": "17:30",
+      "minutes": 180,
+      "travel": 45,
+      "fee": null,
+      "food": 1400,
+      "fare": 500,
+      "total": 1900,
+      "extra": "palace and park",
+      "notes": "Explore the grounds and memorials, take a coffee break and finish on the walking track. Check the park’s evening opening first.",
+      "tip": "Keep to the palace grounds. Allow more time if the entry queue is long.",
+      "steps": [
+        {
+          "id": "B12",
+          "name": "Aga Khan Palace grounds",
+          "time": "14:30",
+          "end": "15:35",
+          "minutes": 65,
+          "transfer": 0
+        },
+        {
+          "id": "C25",
+          "name": "Third Wave Coffee",
+          "time": "16:00",
+          "end": "16:35",
+          "minutes": 35,
+          "transfer": 25
+        },
+        {
+          "id": "X2",
+          "name": "Joggers Park",
+          "time": "16:55",
+          "end": "17:30",
+          "minutes": 35,
+          "transfer": 20
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Garden sketchbooks and Camp",
+      "mode": "Cab",
+      "area": "Camp",
+      "start": "09:30",
+      "end": "13:00",
+      "minutes": 210,
+      "travel": 45,
+      "fee": 120,
+      "food": 600,
+      "fare": 450,
+      "total": 1170,
+      "extra": "",
+      "notes": "Use the high end of the listed INR 20–30 garden range. Compare sketches over sandwiches and browse Fashion Street.",
+      "tip": "Check for special-event pricing. Shopping and paid parking are outside the subtotal.",
+      "steps": [
+        {
+          "id": "B11",
+          "name": "Empress Botanical Garden",
+          "time": "09:30",
+          "end": "10:45",
+          "minutes": 75,
+          "transfer": 0
+        },
+        {
+          "id": "C14",
+          "name": "Marz-O-Rin",
+          "time": "11:15",
+          "end": "11:45",
+          "minutes": 30,
+          "transfer": 30
+        },
+        {
+          "id": "B2",
+          "name": "Fashion Street",
+          "time": "12:00",
+          "end": "13:00",
+          "minutes": 60,
+          "transfer": 15
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Garden to Khadakwasla",
+      "mode": "Cab",
+      "area": "Khadakwasla",
+      "start": "07:30",
+      "end": "12:15",
+      "minutes": 285,
+      "travel": 150,
+      "fee": null,
+      "food": 600,
+      "fare": 1800,
+      "total": 2400,
+      "extra": "garden and viewpoint",
+      "notes": "Return to the garden gate. Verify the current garden price and choose a legal public viewpoint. No dam entry is assumed.",
+      "tip": "Skip the institute-side café if the detour is long. Check road access before leaving Pune.",
+      "steps": [
+        {
+          "id": "A5",
+          "name": "Okayama Garden",
+          "time": "07:30",
+          "end": "08:30",
+          "minutes": 60,
+          "transfer": 0
+        },
+        {
+          "id": "C40",
+          "name": "Café Durga",
+          "time": "09:05",
+          "end": "09:30",
+          "minutes": 25,
+          "transfer": 35
+        },
+        {
+          "id": "A6",
+          "name": "Khadakwasla viewpoint",
+          "time": "10:15",
+          "end": "11:05",
+          "minutes": 50,
+          "transfer": 45
+        },
+        {
+          "id": "A5",
+          "name": "Return to Okayama Garden",
+          "time": "12:15",
+          "end": "12:15",
+          "minutes": 0,
+          "transfer": 70
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Mulshi landscape morning",
+      "mode": "Car",
+      "area": "Mulshi",
+      "start": "07:00",
+      "end": "12:35",
+      "minutes": 335,
+      "travel": 220,
+      "fee": null,
+      "food": 600,
+      "fare": 3000,
+      "total": 3600,
+      "extra": "viewpoint access",
+      "notes": "Pick a permitted viewpoint first. The lunch break is a packed meal at a permitted rest stop on the return road.",
+      "tip": "Prices at private resorts are separate. Check access, parking and the actual road distance.",
+      "steps": [
+        {
+          "id": "H",
+          "name": "Pune railway station",
+          "time": "07:00",
+          "end": "07:00",
+          "minutes": 0,
+          "transfer": 0
+        },
+        {
+          "id": "A7",
+          "name": "Mulshi Lake",
+          "time": "08:45",
+          "end": "10:05",
+          "minutes": 80,
+          "transfer": 105
+        },
+        {
+          "id": "F",
+          "name": "Packed meal break",
+          "time": "10:40",
+          "end": "11:15",
+          "minutes": 35,
+          "transfer": 35
+        },
+        {
+          "id": "H",
+          "name": "Return to Pune railway station",
+          "time": "12:35",
+          "end": "12:35",
+          "minutes": 0,
+          "transfer": 80
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Jejuri morning climb",
+      "mode": "Car",
+      "area": "Jejuri",
+      "start": "06:30",
+      "end": "13:15",
+      "minutes": 405,
+      "travel": 235,
+      "fee": null,
+      "food": 600,
+      "fare": 3200,
+      "total": 3800,
+      "extra": "temple charges",
+      "notes": "Leave time for the staircase and worship queue. Have a packed meal after leaving the temple premises.",
+      "tip": "Avoid festival dates if return time matters. Confirm the climb suits every group member.",
+      "steps": [
+        {
+          "id": "H",
+          "name": "Pune railway station",
+          "time": "06:30",
+          "end": "06:30",
+          "minutes": 0,
+          "transfer": 0
+        },
+        {
+          "id": "A8",
+          "name": "Khandoba Temple",
+          "time": "08:15",
+          "end": "10:25",
+          "minutes": 130,
+          "transfer": 105
+        },
+        {
+          "id": "F",
+          "name": "Packed meal break",
+          "time": "10:45",
+          "end": "11:25",
+          "minutes": 40,
+          "transfer": 20
+        },
+        {
+          "id": "H",
+          "name": "Return to Pune railway station",
+          "time": "13:15",
+          "end": "13:15",
+          "minutes": 0,
+          "transfer": 110
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Stonework at Bhuleshwar",
+      "mode": "Car",
+      "area": "Yawat",
+      "start": "07:30",
+      "end": "13:25",
+      "minutes": 355,
+      "travel": 240,
+      "fee": null,
+      "food": 600,
+      "fare": 3400,
+      "total": 4000,
+      "extra": "temple charges",
+      "notes": "Compare carving details, then stop for a packed meal on the return road. Ask about visiting hours and photography first.",
+      "tip": "Check the approach road near Yawat. Agree on the return pickup before starting.",
+      "steps": [
+        {
+          "id": "H",
+          "name": "Pune railway station",
+          "time": "07:30",
+          "end": "07:30",
+          "minutes": 0,
+          "transfer": 0
+        },
+        {
+          "id": "A9",
+          "name": "Bhuleshwar Temple",
+          "time": "09:25",
+          "end": "10:45",
+          "minutes": 80,
+          "transfer": 115
+        },
+        {
+          "id": "F",
+          "name": "Packed meal break",
+          "time": "11:10",
+          "end": "11:45",
+          "minutes": 35,
+          "transfer": 25
+        },
+        {
+          "id": "H",
+          "name": "Return to Pune railway station",
+          "time": "13:25",
+          "end": "13:25",
+          "minutes": 0,
+          "transfer": 100
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Morning light at Bedse",
+      "mode": "Car",
+      "area": "Bedse",
+      "start": "07:00",
+      "end": "14:20",
+      "minutes": 440,
+      "travel": 285,
+      "fee": null,
+      "food": 600,
+      "fare": 3800,
+      "total": 4400,
+      "extra": "cave admission",
+      "notes": "Aim for the listed 9 am opening. Allow for stairs and a slow look at the carved columns. Eat at a permitted stop outside.",
+      "tip": "Verify the gate price and road conditions. Shorten the walk if the steps are slippery.",
+      "steps": [
+        {
+          "id": "H",
+          "name": "Pune railway station",
+          "time": "07:00",
+          "end": "07:00",
+          "minutes": 0,
+          "transfer": 0
+        },
+        {
+          "id": "A10",
+          "name": "Bedse Caves",
+          "time": "09:15",
+          "end": "11:10",
+          "minutes": 115,
+          "transfer": 135
+        },
+        {
+          "id": "F",
+          "name": "Packed meal break",
+          "time": "11:35",
+          "end": "12:15",
+          "minutes": 40,
+          "transfer": 25
+        },
+        {
+          "id": "H",
+          "name": "Return to Pune railway station",
+          "time": "14:20",
+          "end": "14:20",
+          "minutes": 0,
+          "transfer": 125
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Bhaja and Karla in a day",
+      "mode": "Car",
+      "area": "Malavli",
+      "start": "07:00",
+      "end": "17:25",
+      "minutes": 625,
+      "travel": 360,
+      "fee": null,
+      "food": 600,
+      "fare": 4500,
+      "total": 5100,
+      "extra": "both cave tickets",
+      "notes": "Two uphill visits make this the most demanding cave option. Keep lunch outside both sites and check Karla last admission.",
+      "tip": "Choose just Bhaja if the first climb runs late. Recalculate the direct return before leaving.",
+      "steps": [
+        {
+          "id": "H",
+          "name": "Pune railway station",
+          "time": "07:00",
+          "end": "07:00",
+          "minutes": 0,
+          "transfer": 0
+        },
+        {
+          "id": "A11",
+          "name": "Bhaja Caves",
+          "time": "09:30",
+          "end": "11:20",
+          "minutes": 110,
+          "transfer": 150
+        },
+        {
+          "id": "F",
+          "name": "Packed meal break",
+          "time": "11:40",
+          "end": "12:25",
+          "minutes": 45,
+          "transfer": 20
+        },
+        {
+          "id": "A12",
+          "name": "Karla Caves",
+          "time": "12:55",
+          "end": "14:45",
+          "minutes": 110,
+          "transfer": 30
+        },
+        {
+          "id": "H",
+          "name": "Return to Pune railway station",
+          "time": "17:25",
+          "end": "17:25",
+          "minutes": 0,
+          "transfer": 160
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Shivneri history day",
+      "mode": "Car",
+      "area": "Junnar",
+      "start": "06:30",
+      "end": "16:25",
+      "minutes": 595,
+      "travel": 390,
+      "fee": null,
+      "food": 600,
+      "fare": 5500,
+      "total": 6100,
+      "extra": "fort admission",
+      "notes": "Leave room for the walk and rest breaks. Plan a packed lunch near Junnar before returning to Pune.",
+      "tip": "Check gate hours and the walking route. End the climb early if weather changes.",
+      "steps": [
+        {
+          "id": "H",
+          "name": "Pune railway station",
+          "time": "06:30",
+          "end": "06:30",
+          "minutes": 0,
+          "transfer": 0
+        },
+        {
+          "id": "A13",
+          "name": "Shivneri Fort",
+          "time": "09:30",
+          "end": "12:10",
+          "minutes": 160,
+          "transfer": 180
+        },
+        {
+          "id": "F",
+          "name": "Packed meal break",
+          "time": "12:35",
+          "end": "13:20",
+          "minutes": 45,
+          "transfer": 25
+        },
+        {
+          "id": "H",
+          "name": "Return to Pune railway station",
+          "time": "16:25",
+          "end": "16:25",
+          "minutes": 0,
+          "transfer": 185
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Bhigwan bird count",
+      "mode": "Car",
+      "area": "Bhigwan",
+      "start": "06:00",
+      "end": "15:20",
+      "minutes": 560,
+      "travel": 365,
+      "fee": null,
+      "food": 600,
+      "fare": 5500,
+      "total": 6100,
+      "extra": "access or guide",
+      "notes": "Plan a land-based bird count at an approved viewing spot. Ask about recent sightings. The plan includes no boat trip.",
+      "tip": "Keep well back from nests. An optional guide requires a separate quote. Flamingos are never guaranteed.",
+      "steps": [
+        {
+          "id": "H",
+          "name": "Pune railway station",
+          "time": "06:00",
+          "end": "06:00",
+          "minutes": 0,
+          "transfer": 0
+        },
+        {
+          "id": "A14",
+          "name": "Bhigwan wetlands",
+          "time": "08:45",
+          "end": "11:15",
+          "minutes": 150,
+          "transfer": 165
+        },
+        {
+          "id": "F",
+          "name": "Packed meal break",
+          "time": "11:40",
+          "end": "12:25",
+          "minutes": 45,
+          "transfer": 25
+        },
+        {
+          "id": "H",
+          "name": "Return to Pune railway station",
+          "time": "15:20",
+          "end": "15:20",
+          "minutes": 0,
+          "transfer": 175
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Malshej viewpoint day",
+      "mode": "Car",
+      "area": "Malshej Ghat",
+      "start": "06:30",
+      "end": "16:10",
+      "minutes": 580,
+      "travel": 445,
+      "fee": null,
+      "food": 600,
+      "fare": 6500,
+      "total": 7100,
+      "extra": "viewpoint charges",
+      "notes": "Choose one designated stop and a permitted meal break. Check road notices and visibility before committing to the long drive.",
+      "tip": "Cancel in poor visibility or if restrictions apply. Confirm parking and the round-trip quote.",
+      "steps": [
+        {
+          "id": "H",
+          "name": "Pune railway station",
+          "time": "06:30",
+          "end": "06:30",
+          "minutes": 0,
+          "transfer": 0
+        },
+        {
+          "id": "A15",
+          "name": "Malshej Ghat",
+          "time": "10:00",
+          "end": "11:30",
+          "minutes": 90,
+          "transfer": 210
+        },
+        {
+          "id": "F",
+          "name": "Packed meal break",
+          "time": "11:55",
+          "end": "12:40",
+          "minutes": 45,
+          "transfer": 25
+        },
+        {
+          "id": "H",
+          "name": "Return to Pune railway station",
+          "time": "16:10",
+          "end": "16:10",
+          "minutes": 0,
+          "transfer": 210
+        }
+      ]
+    }
+  ],
+  "places": {
+    "A1": {
+      "name": "Blades of Glory Cricket Museum",
+      "area": "Sahakar Nagar 2, Pune",
+      "detail": "Each person picks a favourite cricket keepsake and explains the match or player behind it. A rainy-day option for a sports group. Open daily 10 am–7 pm. Look for Govind Gaurav Apartments on Swanand Society Lane 1. Add tax before splitting the bill.",
+      "more": "60–90 min on site / INR 200 + GST admission",
+      "url": "https://www.google.com/maps/search/?api=1&query=Blades%20of%20Glory%20Cricket%20Museum%2C%20Sahakar%20Nagar%202%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.bladesofglorymuseum.com/plan-your-visit"
+      ]
+    },
+    "A2": {
+      "name": "IUCAA Friday Skywatch",
+      "area": "Muktangan Science Centre, Pune",
+      "detail": "A telescope session is a memorable way to finish the college week. Try identifying a sky object by eye before looking through the telescope. Friday sunset to about 8.30 pm, by prior arrangement only. The calendar depends on weather and a waiting list. Wait for an assigned date.",
+      "more": "90–150 min on site / Free with booking admission",
+      "url": "https://www.google.com/maps/search/?api=1&query=IUCAA%20Friday%20Skywatch%2C%20Muktangan%20Science%20Centre%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://scipop.iucaa.in/programmes/skywatch/"
+      ]
+    },
+    "A3": {
+      "name": "Pimpri Chinchwad Science Park",
+      "area": "Chinchwad, Pune",
+      "detail": "Try the outdoor exhibits and dinosaur park. For friends interested in space, compare the park-only ticket with the planetarium combination. Park 10 am–6 pm, closed Mon. Ages over 12 pay INR 60 on weekdays or 80 on weekends. Park plus planetarium costs INR 195 on weekends. Check show slots.",
+      "more": "2–3 hr on site / INR 80 weekend admission",
+      "url": "https://www.google.com/maps/search/?api=1&query=Pimpri%20Chinchwad%20Science%20Park%2C%20Chinchwad%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.pcsciencepark.org/package-tour.php",
+        "https://www.pcsciencepark.org/science-park.php"
+      ]
+    },
+    "A4": {
+      "name": "Pataleshwar Cave Temple",
+      "area": "Jangli Maharaj Road, Pune",
+      "detail": "Visit a rock-cut temple in the city centre. Look at how the pillars and courtyard were carved from one mass of stone. Keep conversation low during worship. A local guide lists 8.30 am–5.30 pm. Confirm gate hours on arrival. A compact choice when your group has less than an hour on site.",
+      "more": "30–45 min on site / Free listed admission",
+      "url": "https://www.google.com/maps/search/?api=1&query=Pataleshwar%20Cave%20Temple%2C%20Jangli%20Maharaj%20Road%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/2-days-pune-top-places-to-visit"
+      ]
+    },
+    "A5": {
+      "name": "Pune–Okayama Friendship Garden",
+      "area": "Sinhgad Road, Dattawadi, Pune",
+      "detail": "A change of pace from a café. Walk the garden paths and sketch the same view from two angles. Choose an early slot before the midday break. A local guide lists 6–10.30 am and 4–8 pm, with INR 5 admission. Other listings differ. Confirm the current fee and photography rules at the gate.",
+      "more": "45–75 min on site / Check gate price admission",
+      "url": "https://www.google.com/maps/search/?api=1&query=Pune%E2%80%93Okayama%20Friendship%20Garden%2C%20Sinhgad%20Road%2C%20Dattawadi%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/pune-okayama-friendship-garden",
+        "https://explorepune-guide.vercel.app/places/okayama-friendship-garden"
+      ]
+    },
+    "A6": {
+      "name": "Khadakwasla reservoir",
+      "area": "Khadakwasla Dam, Pune",
+      "detail": "A short trip west for broad views of the Mutha River reservoir. Choose a permitted public viewpoint and keep the stop on dry land. Try a clear morning. Confirm roadside access and parking first. The district page describes the dam and does not establish visitor access to the structure.",
+      "more": "20 km one way / 45–60 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Khadakwasla%20reservoir%2C%20Khadakwasla%20Dam%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://pune.gov.in/en/tourist-place/khadakwasala-dam/"
+      ]
+    },
+    "A7": {
+      "name": "Mulshi Lake",
+      "area": "Mulshi Lake, Pune",
+      "detail": "Take a landscape sketchbook and choose one permitted lake viewpoint. This is a flexible half-day plan for friends who want scenery without a long walk. A guide lists no general entry charge. Private properties and parking can cost extra. Check the actual viewpoint distance and seasonal road access.",
+      "more": "35 km one way / 60–90 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Mulshi%20Lake%2C%20Mulshi%20Lake%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/mulshi-lake-and-dam-pune"
+      ]
+    },
+    "A8": {
+      "name": "Khandoba Temple",
+      "area": "Jejuri, Pune",
+      "detail": "The stairway and hilltop setting make the approach part of the visit. The district describes about 200 steps, so check whether the climb suits everyone. Choose a cooler morning and confirm the worship schedule. Festival crowds may extend the visit. Current entry charges need checking.",
+      "more": "40 km one way / 90–150 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Khandoba%20Temple%2C%20Jejuri%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://pune.gov.in/en/tourism/religious-places/"
+      ]
+    },
+    "A9": {
+      "name": "Bhuleshwar Temple",
+      "area": "Bhuleshwar Temple, Yawat, Pune",
+      "detail": "Look closely at the carved stonework in this Shiva temple near Yawat. A strong option for a small architecture or history group. The national heritage listing places it roughly 10 km off the Pune–Solapur highway. Arrange the return leg in advance. Confirm hours and fees.",
+      "more": "45 km one way / 60–90 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Bhuleshwar%20Temple%2C%20Bhuleshwar%20Temple%2C%20Yawat%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://ncf.nic.in/assets/images/Maharashtra%20under%20mumbai%20Circle.pdf#page=15"
+      ]
+    },
+    "A10": {
+      "name": "Bedse Caves",
+      "area": "Bedsa Caves, Kamshet, Pune",
+      "detail": "Look for carved animals high on the columns and compare the prayer hall with the monks’ living quarters. Early light is especially useful for sketching. Incredible India lists 9 am–5 pm. Allow time for the climb and check admission charges. Arrange a return ride from the approach village.",
+      "more": "56 km one way / 90–120 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Bedse%20Caves%2C%20Bedsa%20Caves%2C%20Kamshet%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.incredibleindia.gov.in/en/maharashtra/pune/bedsa-caves"
+      ]
+    },
+    "A11": {
+      "name": "Bhaja Caves",
+      "area": "Bhaja Caves, Malavli, Pune",
+      "detail": "Explore a group of 22 rock-cut caves. Use a sketch to compare the arched prayer hall with the smaller spaces around it. Plan a morning visit. Confirm current ticket prices, last entry and path conditions. Leave time for the uphill approach from the village.",
+      "more": "65 km one way / 90–120 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Bhaja%20Caves%2C%20Bhaja%20Caves%2C%20Malavli%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://maharashtratourism.gov.in/wp-content/uploads/2024/07/MH-Leaflet-Buddhist-Heritage-Circuit-Slides.pdf#page=6",
+        "https://www.incredibleindia.gov.in/en/maharashtra/pune/bhaja-caves"
+      ]
+    },
+    "A12": {
+      "name": "Karla Caves",
+      "area": "Karla Caves, Lonavala, Pune",
+      "detail": "Stand back to appreciate the scale of the prayer hall, then look for the carvings along its columns. A good companion visit to Bhaja for architecture students. Check admission, stairs and crowd levels near the Ekvira shrine. Keep a second site optional until the first climb and return journey are clear.",
+      "more": "65 km one way / 90–120 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Karla%20Caves%2C%20Karla%20Caves%2C%20Lonavala%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://maharashtratourism.gov.in/wp-content/uploads/2024/07/MH-Leaflet-Buddhist-Heritage-Circuit-Slides.pdf#page=5"
+      ]
+    },
+    "A13": {
+      "name": "Shivneri Fort",
+      "area": "Shivneri Fort, Junnar, Pune",
+      "detail": "Visit the birthplace of Chhatrapati Shivaji Maharaj and look for the figures of Jijabai and young Shivaji. Allow for an uphill walk and breaks. The district measures from Pune railway station. Confirm gate hours, entry fees and the return from Junnar. Aim to finish the walk in daylight.",
+      "more": "100 km one way / 2–3 hr on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Shivneri%20Fort%2C%20Shivneri%20Fort%2C%20Junnar%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://pune.gov.in/en/tourist-place/shivneri/"
+      ]
+    },
+    "A14": {
+      "name": "Bhigwan wetlands",
+      "area": "Kumbhargaon, Bhigwan, Pune",
+      "detail": "Bring binoculars and count different waterbirds from an approved viewing spot. November to April is a useful planning window, but flamingos may be absent. Check recent sightings with a local guide before travelling. Get separate quotes for guiding and transport. Avoid approaching nesting birds.",
+      "more": "100 km one way / 2–3 hr on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Bhigwan%20wetlands%2C%20Kumbhargaon%2C%20Bhigwan%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://indianexpress.com/article/cities/pune/pune-bhigwan-ujani-dam-missing-flamingos-climate-change-tourism-10662930/"
+      ]
+    },
+    "A15": {
+      "name": "Malshej Ghat",
+      "area": "Malshej Ghat, Maharashtra",
+      "detail": "Make the Western Ghats landscape the focus of the day. Pick one designated viewing stop and compare how light moves across the ridges. Check road and weather notices before departure. Skip the trip in poor visibility or during closures. Confirm parking costs and return arrangements.",
+      "more": "120 km one way / 60–120 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Malshej%20Ghat%2C%20Malshej%20Ghat%2C%20Maharashtra%2C%20Maharashtra%20India",
+      "sources": [
+        "https://maharashtratourism.gov.in/nature/malshej-ghat/"
+      ]
+    },
+    "B1": {
+      "name": "Hong Kong Lane",
+      "area": "Deccan, FC Road",
+      "detail": "Give each friend a small shopping limit and compare finds. Go while the stalls are open. Purchases are optional. Pair with C03 Café Goodluck",
+      "more": "30–45 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Hong%20Kong%20Lane%2C%20Deccan%2C%20FC%20Road%2C%20Maharashtra%20India",
+      "sources": [
+        "https://lbb.in/pune/street-shopping-hong-kong-lane/"
+      ]
+    },
+    "B2": {
+      "name": "Fashion Street",
+      "area": "Camp, between East Street and MG Road",
+      "detail": "Browse clothes and accessories. Choose a meeting point before splitting up and check trading hours on the day. Pair with C14 Marz-O-Rin",
+      "more": "45–75 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Fashion%20Street%2C%20Camp%2C%20between%20East%20Street%20and%20MG%20Road%2C%20Maharashtra%20India",
+      "sources": [
+        "https://lbb.in/pune/fashion-street/"
+      ]
+    },
+    "B3": {
+      "name": "Tulsi Baug Ganpati",
+      "area": "Budhwar Peth",
+      "detail": "Combine a quiet temple visit with the market lanes. The guide lists free entry. Budget separately for shopping. Pair with C41 Sujata Mastani",
+      "more": "25–40 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tulsi%20Baug%20Ganpati%2C%20Budhwar%20Peth%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/tulsi-baug-ganpati-pune"
+      ]
+    },
+    "B4": {
+      "name": "Yashwantrao Chavan Natyagruha",
+      "area": "Karve Road, Kothrud",
+      "detail": "Pick a Marathi play together. Check the performance date, language, age guidance, runtime and ticket price before planning the rest of the day. Pair with C09 Waari Book Café",
+      "more": "Show length + 20 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Yashwantrao%20Chavan%20Natyagruha%2C%20Karve%20Road%2C%20Kothrud%2C%20Maharashtra%20India",
+      "sources": [
+        "https://in.bookmyshow.com/venue/YCNP"
+      ]
+    },
+    "B5": {
+      "name": "Vetal Tekdi",
+      "area": "Pune, choose an authorised trail entrance",
+      "detail": "Plan a daylight hill walk with time to turn back. A guide lists free access. Check the chosen entrance and any local restrictions first. Pair with C11 Irani Café, Prabhat Road",
+      "more": "60–90 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Vetal%20Tekdi%2C%20Pune%2C%20choose%20an%20authorised%20trail%20entrance%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/vetal-tekdi-pune"
+      ]
+    },
+    "B6": {
+      "name": "Pashan Lake",
+      "area": "Pashan",
+      "detail": "Try a morning bird count from a permitted path. Winter is a useful season. Check gate access and avoid disturbing birds. Pair with C31 Pagdandi",
+      "more": "45–75 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Pashan%20Lake%2C%20Pashan%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/pashan-lake-pune"
+      ]
+    },
+    "B7": {
+      "name": "Taljai Hills",
+      "area": "Sahakar Nagar side, Pune",
+      "detail": "Walk the wooded paths in daylight. A local guide lists free admission. Verify current forest hours and rain restrictions before setting out. Pair with C42 Café Coffee Day, Satara Road",
+      "more": "60–90 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Taljai%20Hills%2C%20Sahakar%20Nagar%20side%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/taljai-hills-pune"
+      ]
+    },
+    "B8": {
+      "name": "Elpro City Square",
+      "area": "Chinchwad",
+      "detail": "An indoor backup for a rainy day after the science park. Agree on a spending limit for paid entertainment and check the event schedule. Pair with C38 Tea Post or 39 Starbucks",
+      "more": "45–90 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Elpro%20City%20Square%2C%20Chinchwad%2C%20Maharashtra%20India",
+      "sources": [
+        "https://elprocitysquare.com/"
+      ]
+    },
+    "B9": {
+      "name": "Bund Garden",
+      "area": "Sangamvadi",
+      "detail": "Try a riverside sketch walk with a friend. A local guide lists free admission. Confirm the garden gate before arranging a pickup. Pair with C17 Vohuman Café",
+      "more": "30–50 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Bund%20Garden%2C%20Sangamvadi%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/bund-garden-pune"
+      ]
+    },
+    "B10": {
+      "name": "Osho Teerth Park",
+      "area": "Koregaon Park",
+      "detail": "Visit the public garden during a listed window of 6–9 am or 3–6 pm. The guide lists free entry. Confirm the gate notice and leave food outside. Pair with C19 French Window",
+      "more": "35–60 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Osho%20Teerth%20Park%2C%20Koregaon%20Park%2C%20Maharashtra%20India",
+      "sources": [
+        "https://punetourism.co.in/osho-teerth-park-pune"
+      ]
+    },
+    "B11": {
+      "name": "Empress Botanical Garden",
+      "area": "Pune Cantonment, near the racecourse",
+      "detail": "Compare leaf shapes on a slow garden walk. A local guide gives INR 20–30 per person. Verify the gate rate, closing time and parking separately. Pair with C13 Café Yezdan, Camp",
+      "more": "60–90 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Empress%20Botanical%20Garden%2C%20Pune%20Cantonment%2C%20near%20the%20racecourse%2C%20Maharashtra%20India",
+      "sources": [
+        "https://puneripages.in/empress-garden-pune-timings-entry-fee-flower-show/"
+      ]
+    },
+    "B12": {
+      "name": "Aga Khan Palace grounds",
+      "area": "Nagar Road, Pune",
+      "detail": "Focus on the gardens, architecture and memorials. Allow time for entry checks. Confirm current admission and hours before visiting. Pair with C25 Third Wave, Kalyani Nagar",
+      "more": "45–75 min on site",
+      "url": "https://www.google.com/maps/search/?api=1&query=Aga%20Khan%20Palace%20grounds%2C%20Nagar%20Road%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://pune.gov.in/en/tourist-place/aagakhan-palace/"
+      ]
+    },
+    "C1": {
+      "name": "Yewale Amruttulya",
+      "area": "Shaniwar Peth",
+      "detail": "A quick chai stop for an Old City walk. Skip if you need a table.",
+      "more": "15 min / INR 100 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Yewale%20Amruttulya%2C%20Shaniwar%20Peth%2C%20Maharashtra%20India",
+      "sources": [
+        "https://magicpin.in/Pune/Shaniwar-Peth/Restaurant/Yewale-Amruttulya/store/5c48c8"
+      ]
+    },
+    "C2": {
+      "name": "Café Ocean",
+      "area": "JM Road, 1187/66",
+      "detail": "A snack break after Pataleshwar. Check the branch before crossing JM Road.",
+      "more": "30 min / INR 300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Ocean%2C%20JM%20Road%2C%201187/66%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.district.in/dining/pune/cafe-ocean-jm-road"
+      ]
+    },
+    "C3": {
+      "name": "Café Goodluck",
+      "area": "Goodluck Chowk, Deccan Gymkhana",
+      "detail": "Meet at the chowk for tea and a bun. Have a backup if the queue spills outside.",
+      "more": "35 min / INR 400 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Goodluck%2C%20Goodluck%20Chowk%2C%20Deccan%20Gymkhana%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/deccan-gymkhana/cafe-goodluck-5370/dineout"
+      ]
+    },
+    "C4": {
+      "name": "Roopali",
+      "area": "1227 FC Road, Deccan",
+      "detail": "A lower-cost South Indian breakfast before browsing FC Road.",
+      "more": "35 min / INR 300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Roopali%2C%201227%20FC%20Road%2C%20Deccan%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/f-c-road/roopali-restaurant-fc-road-434066/dineout"
+      ]
+    },
+    "C5": {
+      "name": "Vaishali",
+      "area": "FC Road, Shivajinagar",
+      "detail": "Allow time for a sit-down dosa stop. Pick Roopali if the group budget is tight.",
+      "more": "45 min / INR 700 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Vaishali%2C%20FC%20Road%2C%20Shivajinagar%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/f-c-road/vaishali-3515/dineout"
+      ]
+    },
+    "C6": {
+      "name": "Café Kathaa",
+      "area": "Old British Library building, Ganeshwadi",
+      "detail": "A longer catch-up over coffee and dessert. Check the menu before committing.",
+      "more": "60 min / INR 1500 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Kathaa%2C%20Old%20British%20Library%20building%2C%20Ganeshwadi%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.district.in/dining/pune/cafe-kathaa-fc-road"
+      ]
+    },
+    "C7": {
+      "name": "The Caffeine Craft",
+      "area": "Popular Prestige, Warje, Karve Road",
+      "detail": "A drinks break on the Warje side. This branch is farther out than central Kothrud.",
+      "more": "25 min / INR 250 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=The%20Caffeine%20Craft%2C%20Popular%20Prestige%2C%20Warje%2C%20Karve%20Road%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/kothrud/the-caffeine-craft-725363/dineout"
+      ]
+    },
+    "C8": {
+      "name": "Café Durga",
+      "area": "Kumar Parisar, Kothrud",
+      "detail": "Cold coffee after class or a quick snack before an evening show.",
+      "more": "25 min / INR 400 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Durga%2C%20Kumar%20Parisar%2C%20Kothrud%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.district.in/dining/pune/cafe-durga-10-kothrud"
+      ]
+    },
+    "C9": {
+      "name": "Waari Book Café",
+      "area": "Off Karve Road, near Choice Health Club",
+      "detail": "Bring a book. Ask whether a cover charge applies and what it covers.",
+      "more": "60 min / INR 600 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Waari%20Book%20Caf%C3%A9%2C%20Off%20Karve%20Road%2C%20near%20Choice%20Health%20Club%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/kothrud/waari-book-cafe-643517/dineout"
+      ]
+    },
+    "C10": {
+      "name": "Café PNQ",
+      "area": "Swapnali Apartment, GA Kulkarni Path, Kothrud",
+      "detail": "Coffee and a shared dessert for a slower afternoon around Kothrud.",
+      "more": "50 min / INR 1000 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20PNQ%2C%20Swapnali%20Apartment%2C%20GA%20Kulkarni%20Path%2C%20Kothrud%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.district.in/dining/pune/cafe-pnq-kothrud"
+      ]
+    },
+    "C11": {
+      "name": "Irani Café",
+      "area": "Cornerstone, Prabhat Road",
+      "detail": "Is everyone hungry after a walk? Try a Parsi breakfast before heading to Deccan.",
+      "more": "35 min / INR 500 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Irani%20Caf%C3%A9%2C%20Cornerstone%2C%20Prabhat%20Road%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/prabhat-road/irani-cafe-914856/dineout"
+      ]
+    },
+    "C12": {
+      "name": "Café Coffee Day",
+      "area": "Viva Inn, Bavdhan, near Chandani Chowk",
+      "detail": "A regrouping point for a westbound trip only if the approach road works.",
+      "more": "30 min / INR 1000 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Coffee%20Day%2C%20Viva%20Inn%2C%20Bavdhan%2C%20near%20Chandani%20Chowk%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/bavdhan/cafe-coffee-day-358169/dineout"
+      ]
+    },
+    "C13": {
+      "name": "Café Yezdan",
+      "area": "Camp, Pune",
+      "detail": "A budget breakfast before browsing Camp. Check the morning opening time.",
+      "more": "25 min / INR 200 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Yezdan%2C%20Camp%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/camp/cafe-yezdan-830598/dineout"
+      ]
+    },
+    "C14": {
+      "name": "Marz-O-Rin",
+      "area": "6 Bakthiar Plaza, MG Road, Camp",
+      "detail": "Split a sandwich and dessert between shopping stops along MG Road.",
+      "more": "30 min / INR 300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Marz-O-Rin%2C%206%20Bakthiar%20Plaza%2C%20MG%20Road%2C%20Camp%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/camp/marz-o-rin-5496/dineout"
+      ]
+    },
+    "C15": {
+      "name": "Kayani Bakery",
+      "area": "East Street, Camp",
+      "detail": "A takeaway bakery stop. Plan a separate seating break and check stock first.",
+      "more": "15 min / INR 200 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Kayani%20Bakery%2C%20East%20Street%2C%20Camp%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/camp/kayani-bakery-1141440/dineout"
+      ]
+    },
+    "C16": {
+      "name": "Coffee House",
+      "area": "Moledina Road, opposite SGS Mall, Camp",
+      "detail": "A sit-down lunch option when the group wants more than a bakery snack.",
+      "more": "40 min / INR 500 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20House%2C%20Moledina%20Road%2C%20opposite%20SGS%20Mall%2C%20Camp%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/camp/coffee-house-747853/dineout"
+      ]
+    },
+    "C17": {
+      "name": "Vohuman Café",
+      "area": "17 Dhole Patil Road, Pune",
+      "detail": "A breakfast stop for the station side of town. Check the queue before ordering.",
+      "more": "30 min / INR 200 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Vohuman%20Caf%C3%A9%2C%2017%20Dhole%20Patil%20Road%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/koregaon-park/vohuman-cafe-661754/dineout"
+      ]
+    },
+    "C18": {
+      "name": "Coffee Jar",
+      "area": "Green Valley, Wanowrie",
+      "detail": "A neighbourhood coffee break if Wanowrie is already on the way home.",
+      "more": "30 min / INR 300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20Jar%2C%20Green%20Valley%2C%20Wanowrie%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.zomato.com/pune/coffee-jar-wanowrie"
+      ]
+    },
+    "C19": {
+      "name": "The French Window Patisserie",
+      "area": "Bungalow 4, Lane 5, Koregaon Park",
+      "detail": "Choose this for a pastry break when the group has time to sit down.",
+      "more": "45 min / INR 700 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=The%20French%20Window%20Patisserie%2C%20Bungalow%204%2C%20Lane%205%2C%20Koregaon%20Park%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/koregaon-park/the-french-window-patisserie-52364/dineout"
+      ]
+    },
+    "C20": {
+      "name": "German Bakery",
+      "area": "Ragvilas Society, Koregaon Park",
+      "detail": "Baked treats after a garden walk. Compare the counter menu before sitting down.",
+      "more": "40 min / INR 1100 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=German%20Bakery%2C%20Ragvilas%20Society%2C%20Koregaon%20Park%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/koregaon-park/german-bakery-800421/dineout"
+      ]
+    },
+    "C21": {
+      "name": "One O Eight Café",
+      "area": "Koregaon Park",
+      "detail": "A longer brunch or pizza stop for friends who want a full meal.",
+      "more": "60 min / INR 1300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=One%20O%20Eight%20Caf%C3%A9%2C%20Koregaon%20Park%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/koregaon-park/one-o-eight-cafe-29143/dineout/menu"
+      ]
+    },
+    "C22": {
+      "name": "Grey Soul Coffee Roasters",
+      "area": "Shop 26/1, Lane 6, Koregaon Park",
+      "detail": "A coffee-tasting stop. Ask the staff to suggest two contrasting brews.",
+      "more": "45 min / INR 1300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Grey%20Soul%20Coffee%20Roasters%2C%20Shop%2026/1%2C%20Lane%206%2C%20Koregaon%20Park%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.district.in/dining/pune/grey-soul-coffee-roasters-koregaon-park"
+      ]
+    },
+    "C23": {
+      "name": "Blue Tokai Coffee Roasters",
+      "area": "Suyojana Society, Lane 5, near Koregaon Park",
+      "detail": "A short brew break. Check the branch pin because listings use different areas.",
+      "more": "30 min / INR 600 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Blue%20Tokai%20Coffee%20Roasters%2C%20Suyojana%20Society%2C%20Lane%205%2C%20near%20Koregaon%20Park%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/sangamwadi/blue-tokai-coffee-roasters-609626/dineout"
+      ]
+    },
+    "C24": {
+      "name": "The Flour Works",
+      "area": "Kalyani Nagar",
+      "detail": "A longer café meal for a special occasion. Check prices before taking a table.",
+      "more": "60 min / INR 1800 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=The%20Flour%20Works%2C%20Kalyani%20Nagar%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/kalyani-nagar/the-flour-works-750480/dineout"
+      ]
+    },
+    "C25": {
+      "name": "Third Wave Coffee",
+      "area": "Kalyani Nagar",
+      "detail": "A coffee and sandwich pause around Kalyani Nagar. Compare with the palace route.",
+      "more": "35 min / INR 700 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Third%20Wave%20Coffee%2C%20Kalyani%20Nagar%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/kalyani-nagar/third-wave-coffee-554653/dineout/menu"
+      ]
+    },
+    "C26": {
+      "name": "Irani Café",
+      "area": "Viman Nagar",
+      "detail": "Tea and a light Parsi meal before heading back from Viman Nagar.",
+      "more": "35 min / INR 500 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Irani%20Caf%C3%A9%2C%20Viman%20Nagar%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/viman-nagar/irani-cafe-915117/dineout"
+      ]
+    },
+    "C27": {
+      "name": "Café Peter",
+      "area": "Anand Square, New Airport Road, Viman Nagar",
+      "detail": "A sit-down option for an Asian or continental meal after a group activity.",
+      "more": "55 min / INR 1000 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Peter%2C%20Anand%20Square%2C%20New%20Airport%20Road%2C%20Viman%20Nagar%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/viman-nagar/cafe-peter-1129583/dineout"
+      ]
+    },
+    "C28": {
+      "name": "Café Buddy’s Espresso",
+      "area": "Near World Trade Center II, Kharadi",
+      "detail": "A lower-cost coffee stop for friends meeting on the Kharadi side.",
+      "more": "30 min / INR 400 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Buddy%E2%80%99s%20Espresso%2C%20Near%20World%20Trade%20Center%20II%2C%20Kharadi%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/kharadi/cafe-buddy-s-espresso-1130313/dineout"
+      ]
+    },
+    "C29": {
+      "name": "Coffee Island",
+      "area": "Amanora Mall, Hadapsar",
+      "detail": "A convenient meet-up inside the mall. Allow extra time for the walk from parking.",
+      "more": "35 min / INR 800 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Coffee%20Island%2C%20Amanora%20Mall%2C%20Hadapsar%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/hadapsar/coffee-island-1199858/dineout"
+      ]
+    },
+    "C30": {
+      "name": "Baker’s Basket",
+      "area": "Sacred Heart Town, Wanowrie",
+      "detail": "A bakery pickup for the return trip. Confirm seating if you need a rest.",
+      "more": "20 min / INR 400 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Baker%E2%80%99s%20Basket%2C%20Sacred%20Heart%20Town%2C%20Wanowrie%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/wanowrie/baker-s-basket-731486/dineout"
+      ]
+    },
+    "C31": {
+      "name": "Pagdandi Bookstore & Coffee",
+      "area": "Regent Plaza, Baner–Pashan Link Road",
+      "detail": "Pick a book for each other over coffee. Check the menu and seating in advance.",
+      "more": "60 min / price unknown",
+      "url": "https://www.google.com/maps/search/?api=1&query=Pagdandi%20Bookstore%20%26%20Coffee%2C%20Regent%20Plaza%2C%20Baner%E2%80%93Pashan%20Link%20Road%2C%20Maharashtra%20India",
+      "sources": [
+        "https://pagdandi.org/contactus/"
+      ]
+    },
+    "C32": {
+      "name": "Irani Café",
+      "area": "Emirus Building, Baner West",
+      "detail": "A tea and breakfast option if your trip continues towards Baner West.",
+      "more": "35 min / INR 500 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Irani%20Caf%C3%A9%2C%20Emirus%20Building%2C%20Baner%20West%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/baner/irani-cafe-914857/dineout"
+      ]
+    },
+    "C33": {
+      "name": "Café Old Skool",
+      "area": "Chaitraban Residency, Aundh",
+      "detail": "A casual snack stop for groups already heading through Aundh.",
+      "more": "40 min / INR 600 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Old%20Skool%2C%20Chaitraban%20Residency%2C%20Aundh%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/aundh/cafe-old-skool-24004/dineout"
+      ]
+    },
+    "C34": {
+      "name": "Third Wave Coffee",
+      "area": "Westend Mall, Aundh",
+      "detail": "Pick this branch for a mall meet-up. Factor in the walk to the entrance.",
+      "more": "35 min / INR 700 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Third%20Wave%20Coffee%2C%20Westend%20Mall%2C%20Aundh%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/aundh/third-wave-coffee-1021786/dineout"
+      ]
+    },
+    "C35": {
+      "name": "Café Peter",
+      "area": "Aundh",
+      "detail": "Choose a full café meal when you have a longer break in Aundh.",
+      "more": "55 min / INR 1300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Peter%2C%20Aundh%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/aundh/cafe-peter-2102/dineout"
+      ]
+    },
+    "C36": {
+      "name": "Irani Café",
+      "area": "Hinjawadi",
+      "detail": "A breakfast option for a group starting in Hinjawadi. Check the exact phase.",
+      "more": "35 min / INR 500 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Irani%20Caf%C3%A9%2C%20Hinjawadi%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/hinjawadi/irani-cafe-1430004/dineout"
+      ]
+    },
+    "C37": {
+      "name": "Café Day Dreamer",
+      "area": "Rama Equator, Morwadi Chowk, Pimpri",
+      "detail": "A meal break on the Pimpri side after the science park.",
+      "more": "40 min / INR 500 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Day%20Dreamer%2C%20Rama%20Equator%2C%20Morwadi%20Chowk%2C%20Pimpri%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/chinchwad/cafe-day-dreamer-960467/dineout"
+      ]
+    },
+    "C38": {
+      "name": "Tea Post",
+      "area": "Unit 20, Elpro Mall, Chinchwad",
+      "detail": "A short tea break inside the mall. Compare with the coffee shop below.",
+      "more": "25 min / INR 500 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Tea%20Post%2C%20Unit%2020%2C%20Elpro%20Mall%2C%20Chinchwad%2C%20Maharashtra%20India",
+      "sources": [
+        "https://indiarestros.com/r/tea-post-chinchwad-3y67064fmh"
+      ]
+    },
+    "C39": {
+      "name": "Starbucks Coffee",
+      "area": "Ground floor, Elpro City Square, Chinchwad",
+      "detail": "An alternative for coffee drinkers at the same mall. Check seating first.",
+      "more": "35 min / INR 900 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Starbucks%20Coffee%2C%20Ground%20floor%2C%20Elpro%20City%20Square%2C%20Chinchwad%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/chinchwad/starbucks-coffee-655957/dineout"
+      ]
+    },
+    "C40": {
+      "name": "Café Durga",
+      "area": "Minakshipuram, near Sinhgad Institute, Sinhgad Road",
+      "detail": "Use this for a south-west outing only if the route passes the institute.",
+      "more": "25 min / INR 300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Durga%2C%20Minakshipuram%2C%20near%20Sinhgad%20Institute%2C%20Sinhgad%20Road%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.district.in/dining/pune/cafe-durga-1-sinhgad-road"
+      ]
+    },
+    "C41": {
+      "name": "Sujata Mastani",
+      "area": "Nimbalkar Talim Chowk, Sadashiv Peth",
+      "detail": "A dessert stop after the markets. Try a mastani if the group wants a cold treat.",
+      "more": "20 min / INR 300 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Sujata%20Mastani%2C%20Nimbalkar%20Talim%20Chowk%2C%20Sadashiv%20Peth%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.district.in/dining/pune/sujata-mastani-sadashiv-peth"
+      ]
+    },
+    "C42": {
+      "name": "Café Coffee Day",
+      "area": "City Pride Multiplex, Satara Road",
+      "detail": "A sit-down option for friends heading towards Market Yard after the cricket museum.",
+      "more": "35 min / INR 1000 for two",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Coffee%20Day%2C%20City%20Pride%20Multiplex%2C%20Satara%20Road%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/satara-road/cafe-coffee-day-14272/dineout"
+      ]
+    },
+    "X1": {
+      "name": "Shaniwar Wada",
+      "area": "Old City, Pune",
+      "detail": "Exterior only in plan 02.",
+      "more": "Meeting point",
+      "url": "https://www.google.com/maps/search/?api=1&query=Shaniwar%20Wada%2C%20Old%20City%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://pune.gov.in/en/tourist-place/shaniwarwada/"
+      ]
+    },
+    "X2": {
+      "name": "Joggers Park",
+      "area": "North Avenue, Kalyani Nagar, Pune",
+      "detail": "Check public entry times.",
+      "more": "Extra endpoint",
+      "url": "https://www.google.com/maps/search/?api=1&query=Joggers%20Park%2C%20North%20Avenue%2C%20Kalyani%20Nagar%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.corner.inc/place/pgPhoXduHMNW"
+      ]
+    },
+    "X3": {
+      "name": "Westend Mall",
+      "area": "Aundh, Pune",
+      "detail": "Branch listing confirms location.",
+      "more": "Extra endpoint",
+      "url": "https://www.google.com/maps/search/?api=1&query=Westend%20Mall%2C%20Aundh%2C%20Pune%2C%20Maharashtra%20India",
+      "sources": [
+        "https://www.swiggy.com/restaurants/pune/aundh/third-wave-coffee-1021786/dineout"
+      ]
+    },
+    "H": {
+      "name": "Pune railway station",
+      "area": "Pune",
+      "url": "https://www.google.com/maps/search/?api=1&query=Pune+Junction",
+      "sources": [],
+      "detail": "",
+      "more": ""
+    },
+    "F": {
+      "name": "Packed meal break",
+      "area": "",
+      "url": "",
+      "sources": [],
+      "detail": "Allow ₹150 each for a packed meal.",
+      "more": ""
+    }
+  }
+}

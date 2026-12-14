@@ -98,8 +98,8 @@ export function PhotoCredits() {
     <details className="credits">
       <summary>Photo credits</summary>
       <p>
-        Location photographs from Wikimedia Commons, resized and displayed with
-        crops. The cover collage is AI-generated.
+        Photos from Wikimedia Commons, resized and cropped for display. Food
+        ideas are examples. The cover collage is AI-generated.
       </p>
       <ul>
         {Object.entries(photos).map(([id, photo]) => (

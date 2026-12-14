@@ -8,7 +8,10 @@ import {
   Info,
   Sparkles,
 } from "lucide-react";
-import { demoProvider } from "../data/provider";
+import { Discover, usePicks } from "./Discover";
+import { CalendarDays } from "lucide-react";
+import { GroupVote } from "./GroupVote";
+import { demoProvider, serverProvider } from "../data/provider";
 import { defaults, planOutings, validate } from "../planner/planner";
 import type { Inputs, Place, Plan } from "../planner/planner";
 import { readSaved, changeBookmark, savedKey } from "./saved";
@@ -17,13 +20,19 @@ import { PlanCard, PlanDialog } from "./PlanCard";
 import { Filters, Activities } from "./Filters";
 import { ThemeSwitch } from "./ThemeSwitch";
 
+const backend = !!document.querySelector('meta[name="weekend-api"]');
+const provider = backend ? serverProvider : demoProvider;
+
 export default function App() {
+  const [discover, setDiscover] = useState(true);
+  const picks = usePicks();
   const [places, setPlaces] = useState<Place[]>([]);
   const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
   const [unavailable, setUnavailable] = useState(0);
   const [submission, setSubmission] = useState(0);
   const [draft, setDraft] = useState<Inputs>(defaults);
   const [saved, setSaved] = useState<Plan[]>([]);
+  const count = picks.ids.length + saved.length;
   const [library, setLibrary] = useState(false);
   const [notice, setNotice] = useState("");
   const [announcement, setAnnouncement] = useState("");
@@ -33,7 +42,7 @@ export default function App() {
   } | null>(null);
   useEffect(() => {
     let current = true;
-    demoProvider
+    provider
       .listPlaces()
       .then((rows) => {
         if (!current) return;
@@ -71,6 +80,7 @@ export default function App() {
   }, [load, places]);
 
   function showLibrary(show: boolean) {
+    setDiscover(false);
     setLibrary(show);
     requestAnimationFrame(() =>
       document
@@ -80,6 +90,7 @@ export default function App() {
   }
 
   function editField(field: string) {
+    setDiscover(false);
     setLibrary(false);
     requestAnimationFrame(() => {
       const panel = document.querySelector<HTMLDetailsElement>(".filters");
@@ -157,7 +168,10 @@ export default function App() {
             className="brand"
             href="#planner"
             aria-label="Weekend Compass"
-            onClick={() => showLibrary(false)}
+            onClick={() => {
+              setLibrary(false);
+              setDiscover(true);
+            }}
           >
             <span className="brand-mark">
               <Compass size={30} strokeWidth={2.2} />
@@ -168,34 +182,53 @@ export default function App() {
           </a>
           <nav aria-label="Main">
             <button
-              aria-current={!library ? "page" : undefined}
-              onClick={() => showLibrary(false)}
+              aria-label="Discover"
+              aria-current={discover ? "page" : undefined}
+              onClick={() => {
+                setLibrary(false);
+                setDiscover(true);
+              }}
             >
               <Map size={19} />
-              Explore
+              Discover
             </button>
             <button
-              aria-label={"Saved plans " + saved.length}
+              aria-label="Planner"
+              aria-current={!discover && !library ? "page" : undefined}
+              onClick={() => showLibrary(false)}
+            >
+              <CalendarDays size={19} />
+              Planner
+            </button>
+            <button
+              aria-label={"Saved plans " + count}
               aria-current={library ? "page" : undefined}
               onClick={() => showLibrary(true)}
             >
               <Bookmark size={18} />
-              Saved<span className="nav-tail"> plans</span>
-              <span className="count">{saved.length}</span>
+              Saved
+              <span className="count">{count}</span>
             </button>
           </nav>
           <div className="tools">
-            <button
-              className="location"
-              aria-label={
-                "Edit city or area, " + (draft.location.trim() || "Pune")
-              }
-              onClick={() => editField("area")}
-            >
-              <MapPin size={18} />
-              <span>{draft.location.trim() || "Pune"}</span>
-              <ChevronDown size={15} />
-            </button>
+            {discover ? (
+              <span className="city-label">
+                <MapPin size={17} />
+                Pune
+              </span>
+            ) : (
+              <button
+                className="location"
+                aria-label={
+                  "Edit city or area, " + (draft.location.trim() || "Pune")
+                }
+                onClick={() => editField("area")}
+              >
+                <MapPin size={18} />
+                <span>{draft.location.trim() || "Pune"}</span>
+                <ChevronDown size={15} />
+              </button>
+            )}
             <ThemeSwitch />
           </div>
         </div>
@@ -209,7 +242,9 @@ export default function App() {
         <div className="sr" role="status">
           {announcement}
         </div>
-        {library ? (
+        {discover ? (
+          <Discover key="discover" f={picks} />
+        ) : library ? (
           <section className="library">
             <h1 id="saved-heading" tabIndex={-1}>
               Saved plans
@@ -222,7 +257,8 @@ export default function App() {
                 preserved in this browser.
               </p>
             )}
-            {saved.length === 0 ? (
+            {!!picks.ids.length && <Discover key="saved" saved f={picks} />}
+            {count === 0 ? (
               <div className="empty">
                 <Bookmark />
                 <h2>Save an outing for later</h2>
@@ -271,6 +307,13 @@ export default function App() {
                     : ""}
                 </span>
               </div>
+              {backend && load === "ready" && (
+                <GroupVote
+                  draft={draft}
+                  canStart={plans.length >= 2 && draft.group >= 2}
+                  openPlan={(plan) => setSelection({ plan, random: false })}
+                />
+              )}
               {load === "failed" ? (
                 <p role="alert">
                   Demo places could not be loaded. Refresh to try again.

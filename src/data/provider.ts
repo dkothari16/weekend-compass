@@ -9,3 +9,14 @@ export const demoProvider: PlaceProvider = {
     return rows as Place[];
   },
 };
+
+export const serverProvider: PlaceProvider = {
+  async listPlaces() {
+    const response = await fetch("/api/places");
+    if (!response.ok) throw new Error("Places unavailable");
+    const data = await response.json();
+    if (!data.demo || !Array.isArray(data.places))
+      throw new Error("Invalid dataset");
+    return data.places;
+  },
+};

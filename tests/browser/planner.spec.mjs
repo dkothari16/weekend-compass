@@ -1,9 +1,14 @@
 import { test, expect } from "@playwright/test";
+async function openPlanner(page) {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Planner", exact: true }).click();
+}
+
 const filters = (page) => page.locator(".filters > summary");
 test("field-level descriptions, input focus and live match counts", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openPlanner(page);
   await filters(page).click();
   await expect(page.getByText("3 itineraries found.")).toBeAttached();
   const minutes = page.getByRole("spinbutton", {
@@ -28,7 +33,7 @@ test("field-level descriptions, input focus and live match counts", async ({
 test("saved variants, removal focus and return to planner", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openPlanner(page);
   const saves = page.locator(".bookmark");
   await saves.nth(0).click();
   await saves.nth(1).click();
@@ -51,7 +56,7 @@ test("two tabs keep both bookmarks and sync later removals", async ({
   page,
 }) => {
   const other = await context.newPage();
-  await Promise.all([page.goto("/"), other.goto("/")]);
+  await Promise.all([openPlanner(page), openPlanner(other)]);
   await Promise.all([
     page.locator(".bookmark").nth(0).click(),
     other.locator(".bookmark").nth(1).click(),
@@ -69,10 +74,10 @@ test("provider failure replaces the loading state", async ({ page }) => {
   await page.route("**/src/data/provider.ts", (r) =>
     r.fulfill({
       contentType: "application/javascript",
-      body: "export const demoProvider={listPlaces:async()=>{throw Error('offline')}}",
+      body: "export const serverProvider={},demoProvider={listPlaces:async()=>{throw Error('offline')}}",
     }),
   );
-  await page.goto("/");
+  await openPlanner(page);
   await expect(page.getByRole("alert")).toContainText(
     "Demo places could not be loaded",
   );
@@ -81,7 +86,7 @@ test("provider failure replaces the loading state", async ({ page }) => {
 test("theme persists across reload when available and works in memory when storage is denied", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openPlanner(page);
   await page.getByRole("button", { name: "Dark mode" }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -99,7 +104,7 @@ test("theme persists across reload when available and works in memory when stora
 for (const width of [320, 600, 940, 1280])
   test("open filters fit both themes at " + width + "px", async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await openPlanner(page);
     await filters(page).click();
     for (const theme of ["light", "dark"]) {
       if (theme === "dark")
@@ -115,7 +120,7 @@ for (const width of [320, 600, 940, 1280])
 test("student shortcuts set group limits and surprise picks respect them", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openPlanner(page);
   await filters(page).click();
   await page.getByRole("button", { name: "Add one person" }).click();
   await page.getByRole("button", { name: "₹100 each" }).click();
@@ -138,7 +143,7 @@ test("reroll changes the outing, and denied clipboard access gives a manual copy
   await page.addInitScript(() =>
     Object.defineProperty(navigator, "clipboard", { value: undefined }),
   );
-  await page.goto("/");
+  await openPlanner(page);
   await page.getByRole("button", { name: "Surprise me" }).click();
   const title = page.getByRole("dialog").getByRole("heading", { level: 2 });
   const first = await title.innerText();
@@ -149,4 +154,32 @@ test("reroll changes the outing, and denied clipboard access gives a manual copy
   await expect(message).toHaveValue(/per person/);
   await expect(message).toHaveValue(/Demo estimates/);
   await expect(message).toBeFocused();
+});
+
+test("Discover shows a second trip photo and all café cards", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Open Malshej viewpoint day" })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Next photo" }).click();
+  await expect(
+    dialog.getByRole("img", { name: "Malshej Ghat road" }),
+  ).toHaveJSProperty("complete", true);
+  await expect
+    .poll(() =>
+      dialog
+        .locator("img")
+        .first()
+        .evaluate((img) => img.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  await dialog.getByRole("button", { name: "Close itinerary" }).click();
+  await page.getByRole("button", { name: /Café guide/ }).click();
+  for (let i = 0; i < 6; i++) {
+    await page.getByRole("button", { name: "Show more cafés" }).click();
+  }
+  await expect(page.locator("article img")).toHaveCount(42);
 });

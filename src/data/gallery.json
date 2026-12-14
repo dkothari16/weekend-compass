@@ -1,0 +1,458 @@
+{
+  "trips": {
+    "1": [
+      {
+        "src": "trip-1",
+        "label": "Pataleshwar Caves"
+      },
+      {
+        "src": "trip-1-alt",
+        "label": "Pataleshwar · Rock carving"
+      }
+    ],
+    "2": [
+      {
+        "src": "shaniwar-wada",
+        "label": "Shaniwar Wada"
+      }
+    ],
+    "3": [
+      {
+        "src": "trip-3",
+        "label": "Kayani Bakery"
+      },
+      {
+        "src": "marz2",
+        "label": "Marz-O-Rin"
+      },
+      {
+        "src": "marz",
+        "label": "Marz-O-Rin · Entrance"
+      }
+    ],
+    "4": [
+      {
+        "src": "trip-4",
+        "label": "Bund Garden"
+      }
+    ],
+    "5": [
+      {
+        "src": "trip-5",
+        "label": "Osho Teerth Park"
+      },
+      {
+        "src": "trip-4",
+        "label": "Bund Garden"
+      }
+    ],
+    "6": [
+      {
+        "src": "trip-6",
+        "label": "Taljai Hills"
+      }
+    ],
+    "7": [
+      {
+        "src": "trip-7",
+        "label": "Yashwantrao Chavan Natyagruha"
+      },
+      {
+        "src": "trip-7-alt",
+        "label": "Theatre · Earlier façade"
+      }
+    ],
+    "8": [
+      {
+        "src": "trip-8",
+        "label": "IUCAA · Muktangan"
+      },
+      {
+        "src": "trip-8-alt",
+        "label": "IUCAA courtyard"
+      }
+    ],
+    "9": [
+      {
+        "src": "trip-9",
+        "label": "Chinchwad · Area view"
+      }
+    ],
+    "10": [
+      {
+        "src": "trip-10",
+        "label": "Vetal Tekdi"
+      }
+    ],
+    "11": [
+      {
+        "src": "trip-11",
+        "label": "Pashan Lake"
+      }
+    ],
+    "12": [
+      {
+        "src": "trip-12",
+        "label": "Aga Khan Palace"
+      },
+      {
+        "src": "trip-12-alt",
+        "label": "Palace exhibits"
+      }
+    ],
+    "13": [
+      {
+        "src": "trip-13",
+        "label": "Empress Garden"
+      },
+      {
+        "src": "marz2",
+        "label": "Marz-O-Rin"
+      },
+      {
+        "src": "marz",
+        "label": "Marz-O-Rin · Entrance"
+      }
+    ],
+    "14": [
+      {
+        "src": "trip-14",
+        "label": "Khadakwasla backwaters"
+      },
+      {
+        "src": "trip-14-alt",
+        "label": "Khadakwasla at dusk"
+      }
+    ],
+    "15": [
+      {
+        "src": "trip-15",
+        "label": "Mulshi Dam"
+      }
+    ],
+    "16": [
+      {
+        "src": "trip-16",
+        "label": "Khandoba Temple · Jejuri"
+      },
+      {
+        "src": "trip-16-alt",
+        "label": "Jejuri · Temple rituals"
+      }
+    ],
+    "17": [
+      {
+        "src": "trip-17",
+        "label": "Bhuleshwar Temple"
+      }
+    ],
+    "18": [
+      {
+        "src": "trip-18",
+        "label": "Bedse Caves"
+      },
+      {
+        "src": "trip-18-alt",
+        "label": "Bedse · Chaitya hall"
+      }
+    ],
+    "19": [
+      {
+        "src": "trip-19",
+        "label": "Bhaja Caves"
+      },
+      {
+        "src": "trip-19-alt",
+        "label": "Bhaja · Rock-cut façade"
+      }
+    ],
+    "20": [
+      {
+        "src": "trip-20",
+        "label": "Shivneri Fort"
+      }
+    ],
+    "21": [
+      {
+        "src": "trip-21",
+        "label": "Purple sunbird · Bhigwan"
+      },
+      {
+        "src": "trip-21-alt",
+        "label": "Baya weaver · Bhigwan"
+      }
+    ],
+    "22": [
+      {
+        "src": "trip-22",
+        "label": "Malshej Ghat"
+      },
+      {
+        "src": "trip-22-alt",
+        "label": "Malshej Ghat road"
+      }
+    ]
+  },
+  "cafes": {
+    "C1": [
+      {
+        "src": "tea",
+        "label": "Food idea · Masala chai"
+      }
+    ],
+    "C2": [
+      {
+        "src": "pizza",
+        "label": "Food idea · Pizza"
+      }
+    ],
+    "C3": [
+      {
+        "src": "goodluck",
+        "label": "Café Goodluck"
+      },
+      {
+        "src": "bun",
+        "label": "Café Goodluck · Bun maska"
+      }
+    ],
+    "C4": [
+      {
+        "src": "roop",
+        "label": "Roopali"
+      }
+    ],
+    "C5": [
+      {
+        "src": "vaishali",
+        "label": "Vaishali"
+      }
+    ],
+    "C6": [
+      {
+        "src": "slice",
+        "label": "Food idea · Red velvet cake"
+      }
+    ],
+    "C7": [
+      {
+        "src": "latte",
+        "label": "Food idea · Latte"
+      }
+    ],
+    "C8": [
+      {
+        "src": "ice",
+        "label": "Food idea · Iced coffee"
+      }
+    ],
+    "C9": [
+      {
+        "src": "sandwich",
+        "label": "Food idea · Sandwich"
+      }
+    ],
+    "C10": [
+      {
+        "src": "coffee",
+        "label": "Food idea · Coffee"
+      }
+    ],
+    "C11": [
+      {
+        "src": "buns",
+        "label": "Food idea · Bun maska"
+      }
+    ],
+    "C12": [
+      {
+        "src": "latte",
+        "label": "Food idea · Latte"
+      }
+    ],
+    "C13": [
+      {
+        "src": "tea",
+        "label": "Food idea · Masala chai"
+      }
+    ],
+    "C14": [
+      {
+        "src": "marz2",
+        "label": "Marz-O-Rin"
+      },
+      {
+        "src": "marz",
+        "label": "Marz-O-Rin · Entrance"
+      }
+    ],
+    "C15": [
+      {
+        "src": "trip-3",
+        "label": "Kayani Bakery"
+      }
+    ],
+    "C16": [
+      {
+        "src": "coffeehouse",
+        "label": "Coffee House"
+      }
+    ],
+    "C17": [
+      {
+        "src": "buns",
+        "label": "Food idea · Bun maska"
+      }
+    ],
+    "C18": [
+      {
+        "src": "ice",
+        "label": "Food idea · Iced coffee"
+      }
+    ],
+    "C19": [
+      {
+        "src": "croissant",
+        "label": "Food idea · Croissant"
+      }
+    ],
+    "C20": [
+      {
+        "src": "german",
+        "label": "German Bakery · Archive, 2007"
+      }
+    ],
+    "C21": [
+      {
+        "src": "pizza",
+        "label": "Food idea · Pizza"
+      }
+    ],
+    "C22": [
+      {
+        "src": "latte",
+        "label": "Food idea · Latte"
+      }
+    ],
+    "C23": [
+      {
+        "src": "coffee",
+        "label": "Food idea · Coffee"
+      }
+    ],
+    "C24": [
+      {
+        "src": "croissant",
+        "label": "Food idea · Croissant"
+      }
+    ],
+    "C25": [
+      {
+        "src": "ice",
+        "label": "Food idea · Iced coffee"
+      }
+    ],
+    "C26": [
+      {
+        "src": "buns",
+        "label": "Food idea · Bun maska"
+      }
+    ],
+    "C27": [
+      {
+        "src": "sandwich",
+        "label": "Food idea · Sandwich"
+      }
+    ],
+    "C28": [
+      {
+        "src": "coffee",
+        "label": "Food idea · Coffee"
+      }
+    ],
+    "C29": [
+      {
+        "src": "latte",
+        "label": "Food idea · Latte"
+      }
+    ],
+    "C30": [
+      {
+        "src": "slice",
+        "label": "Food idea · Red velvet cake"
+      }
+    ],
+    "C31": [
+      {
+        "src": "coffee",
+        "label": "Food idea · Coffee"
+      }
+    ],
+    "C32": [
+      {
+        "src": "buns",
+        "label": "Food idea · Bun maska"
+      }
+    ],
+    "C33": [
+      {
+        "src": "sandwich",
+        "label": "Food idea · Sandwich"
+      }
+    ],
+    "C34": [
+      {
+        "src": "latte",
+        "label": "Food idea · Latte"
+      }
+    ],
+    "C35": [
+      {
+        "src": "pizza",
+        "label": "Food idea · Pizza"
+      }
+    ],
+    "C36": [
+      {
+        "src": "tea",
+        "label": "Food idea · Masala chai"
+      }
+    ],
+    "C37": [
+      {
+        "src": "slice",
+        "label": "Food idea · Red velvet cake"
+      }
+    ],
+    "C38": [
+      {
+        "src": "tea",
+        "label": "Food idea · Masala chai"
+      }
+    ],
+    "C39": [
+      {
+        "src": "latte",
+        "label": "Food idea · Latte"
+      }
+    ],
+    "C40": [
+      {
+        "src": "ice",
+        "label": "Food idea · Iced coffee"
+      }
+    ],
+    "C41": [
+      {
+        "src": "sujata",
+        "label": "Sujata Mastani · Pune dessert"
+      }
+    ],
+    "C42": [
+      {
+        "src": "coffee",
+        "label": "Food idea · Coffee"
+      }
+    ]
+  }
+}

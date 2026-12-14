@@ -1,12 +1,41 @@
 # Weekend Compass
 
-A mobile-friendly outing planner built with React, Vite, TypeScript and plain CSS. Six real Pune locations have locally bundled photographs. Source, photographer and license links appear under Photo credits. All prices and travel times are illustrative. The student cover is an AI-generated collage. The app bundles its fonts and icons for local use.
+A mobile-friendly outing planner built with React, Vite, TypeScript and plain CSS. Discover includes 22 Pune-area outings and 42 food stops. Planner builds custom plans from a separate set of six Pune locations. Source, photographer and license links appear under Photo credits. All prices and travel times are illustrative. The student cover is an AI-generated collage. The app bundles its fonts and icons for local use.
+
+## Explore Pune
+
+Open **Discover** to search trips, filter by cost or duration, save outings, and browse the café guide. Trip estimates assume four people. A plus sign means a cost is unknown. Confirm hours and prices with the linked sources before going. Discovery bookmarks store trip IDs locally, separately from Planner bookmarks.
+
+The guide lives in `src/data/discovery.json`. Gallery captions and image IDs are in `src/data/gallery.json`, with Wikimedia Commons credits in `src/data/photos.json`. Photos are bundled under `public/photos`. The science park trip shows the Chinchwad area. Food ideas are illustrative and historical photos may differ from current venues.
+
+## Run the full app with group voting
+
+Open the project folder in VS Code with Node.js 24 installed. In Terminal → New Terminal run the following commands.
+
+```sh
+npm ci
+npm start
+```
+
+Open http://127.0.0.1:5210/ and keep the terminal running. Press Ctrl+C to stop. Start again with `npm start` after editing. If the ZIP already has dist, `node server/start.mjs` runs that build directly on Node 24.
+
+1. Open **Planner**. Choose Pune, All plans and at least two people. Ensure at least two plans fit.
+2. Choose **Start a vote**. Each person taps one plan, then passes the device to the next person. The app counts turns on trust and has no identity checks.
+3. After the last turn, see the winner or ties. Select a result to open its breakdown. **Last poll** resumes the most recent poll in this tab after a refresh if session storage is available. A new poll replaces that shortcut.
+
+The local Node server in server/start.mjs serves the build and enables voting. Live Server, Vite dev and preview provide the standalone planner only. Bookmarks and themes are separate per browser origin, including the port.
+
+### Local API and privacy
+
+server/api.mjs uses Node's built-in SQLite and the same planner as the frontend. GET `/api/places` returns Pune demo places. POST `/api/plans` accepts planner inputs as JSON. POST `/api/polls` takes those same inputs and recalculates eligible options. GET `/api/polls/{id}` resumes a poll. POST to that URL with the current zero-based turn and choice to vote. Stale turns return HTTP 409. The server hides counts until the last vote.
+
+Only starting a vote sends the current filters to the local server in the UI. SQLite stores the generated plans, group size, turn, totals, random ID and expiration in .local/polls.sqlite. Polls expire after 24 hours and expired rows are removed on the next API request. The browser stores the last ID in session storage. There are no voter names or raw search fields in the database. This is a single-device demo with no authentication. Keep it on loopback.
 
 ## Open the bundled copy with VS Code Live Server
 
-1. Extract the project zip and open the folder containing package.json in VS Code.
+1. Open the folder containing package.json in VS Code. For a GitHub checkout, run `npm ci` and `npm run build` first to create dist.
 2. Open Extensions and install Live Server by Ritwick Dey.
-3. In Explorer, expand dist, right-click its index.html and select Open with Live Server. The browser opens the ready-built app, including the local photos. This preview requires no npm commands.
+3. In Explorer, expand dist, right-click its index.html and select Open with Live Server. The browser opens the ready-built app, including the local photos. Voting requires the full app above.
 
 To change the app, edit files in src. With Node.js 24 or newer installed, open Terminal → New Terminal in VS Code. Run `npm ci` once, then `npm run build` after editing to refresh dist. Reload the browser. For automatic updates while editing, run `npm run dev` and open its printed local address.
 
@@ -70,7 +99,7 @@ To add another city, provide records with distinct place IDs and a shared route 
 - Time and budget cover the first stop through the last. Getting there and returning home are extra. The demo omits opening hours, queues, traffic and live fares.
 - Walking uses 15 minutes per leg, bus uses 20 minutes and ₹15 per person, and auto-rickshaw uses 10 minutes and ₹60 for each group of up to three passengers per leg.
 - Searches stay in memory. The app never requests device coordinates. Saving writes only demo stop IDs, group size and transport mode to localStorage. Saved totals use the installed dataset when reopened. Clearing browser site data removes saved plans.
-- No account, server or device-to-device sync is involved.
+- Bookmarks stay in the browser. Group voting uses the optional local server described above.
 
 ## Bookmarks and compatibility
 

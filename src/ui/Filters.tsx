@@ -222,6 +222,12 @@ export function Filters({ draft, change, areas, submit, ready }: FilterProps) {
         </div>
         <div className="presets">
           <span>Quick picks</span>
+          <button type="button" onClick={() => update({ minutes: 180 })}>
+            3 hours
+          </button>
+          <button type="button" onClick={() => update({ budget: 2000 })}>
+            ₹2,000 total
+          </button>
           <button type="button" onClick={() => update({ minutes: 60 })}>
             1-hour break
           </button>

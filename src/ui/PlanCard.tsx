@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import {
-  Bookmark,
+  Heart,
   Clock3,
   Dices,
   MapPin,
@@ -37,7 +37,7 @@ function BookmarkButton({
       aria-pressed={saved}
       onClick={toggle}
     >
-      <Bookmark size={19} fill={saved ? "currentColor" : "none"} />
+      <Heart size={19} fill={saved ? "currentColor" : "none"} />
       {withText && (saved ? "Saved" : "Save plan")}
     </button>
   );
@@ -79,6 +79,11 @@ export function PlanCard({
             ? first.theme + " in " + first.city
             : p.stops.map((s) => s.title).join("  ›  ")}
         </p>
+        {!inLibrary && (
+          <small className="group-estimate">
+            {money(p.total)} total for {people(p.group)}
+          </small>
+        )}
         {inLibrary && (
           <p className="saved-info">
             {people(p.group)} · {p.transport} <small>Current estimates</small>

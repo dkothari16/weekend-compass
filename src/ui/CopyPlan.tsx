@@ -18,9 +18,18 @@ function groupMessage(plan: Plan) {
 }
 
 export function CopyPlan({ plan }: { plan: Plan }) {
+  return <CopyText message={groupMessage(plan)} />;
+}
+export function CopyText({
+  message,
+  label = "Copy plan",
+}: {
+  message: string;
+  label?: string;
+}) {
   const [status, setStatus] = useState<"ready" | "copied" | "manual">("ready");
   const manualText = useRef<HTMLTextAreaElement>(null);
-  const message = groupMessage(plan);
+  useEffect(() => setStatus("ready"), [message]);
 
   useEffect(() => {
     if (status !== "copied") return;
@@ -69,7 +78,7 @@ export function CopyPlan({ plan }: { plan: Plan }) {
             </>
           )}
         </svg>
-        {copied ? "Copied!" : "Copy plan"}
+        {copied ? "Copied!" : label}
       </button>
       <span className="sr" role="status">
         {copied && "Plan copied to clipboard."}

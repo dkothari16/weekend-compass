@@ -11,19 +11,13 @@ export function DestinationCover({
   disabled: boolean;
 }) {
   return (
-    <section className="cover" aria-label="Find a weekend plan">
-      <img
-        className="friends"
-        src="./weekend.webp"
-        alt=""
-        fetchPriority="high"
-      />
+    <section
+      className="cover"
+      style={{ backgroundImage: "url(./photos/trip-22.jpg)" }}
+      aria-label="Find a weekend plan"
+    >
       <div className="cover-copy">
-        <h1>
-          Where to
-          <br />
-          this <em>weekend?</em>
-        </h1>
+        <h1>Plan your outing</h1>
         <button
           className="surprise"
           type="button"
@@ -99,7 +93,8 @@ export function PhotoCredits() {
       <summary>Photo credits</summary>
       <p>
         Photos from Wikimedia Commons, resized and cropped for display. Food
-        ideas are examples. The cover collage is AI-generated.
+        ideas are examples. The original student collage in the project files is
+        AI-generated.
       </p>
       <ul>
         {Object.entries(photos).map(([id, photo]) => (

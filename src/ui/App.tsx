@@ -3,11 +3,13 @@ import {
   Bookmark,
   ChevronDown,
   MapPin,
-  Map,
   Compass,
   Info,
   Sparkles,
 } from "lucide-react";
+import { Home, homeDefaults } from "./Home";
+import { House, Heart } from "lucide-react";
+import { Editor, MyTrips, useMine } from "./Mine";
 import { Discover, usePicks } from "./Discover";
 import { CalendarDays } from "lucide-react";
 import { GroupVote } from "./GroupVote";
@@ -24,15 +26,47 @@ const backend = !!document.querySelector('meta[name="weekend-api"]');
 const provider = backend ? serverProvider : demoProvider;
 
 export default function App() {
-  const [discover, setDiscover] = useState(true);
+  const [discover, setDiscover] = useState(false);
+  const [home, setHome] = useState(true);
+  const [category, setCategory] = useState(0);
+  const [query, update] = useState<Inputs>(homeDefaults);
+  function explore(filter: number, landing = false) {
+    if (!mine.leave()) return;
+    setCategory(filter);
+    setHome(landing);
+    setLibrary(false);
+    setDiscover(!landing);
+    window.scrollTo(0, 0);
+  }
+  function searchHome(random: boolean) {
+    const results = planOutings(places, query);
+    setDraft(query);
+    if (random && results.length) {
+      setSelection({
+        plan: results[Math.floor(Math.random() * results.length)],
+        random: true,
+      });
+      return;
+    }
+    showLibrary(false);
+  }
   const picks = usePicks();
+  const mine = useMine();
+  function openMine(item: Parameters<typeof mine.open>[0]) {
+    if (!mine.open(item)) return;
+    setHome(false);
+    setLibrary(false);
+    setDiscover(false);
+    window.scrollTo(0, 0);
+  }
+
   const [places, setPlaces] = useState<Place[]>([]);
   const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
   const [unavailable, setUnavailable] = useState(0);
   const [submission, setSubmission] = useState(0);
   const [draft, setDraft] = useState<Inputs>(defaults);
   const [saved, setSaved] = useState<Plan[]>([]);
-  const count = picks.ids.length + saved.length;
+  const count = picks.ids.length + saved.length + mine.items.length;
   const [library, setLibrary] = useState(false);
   const [notice, setNotice] = useState("");
   const [announcement, setAnnouncement] = useState("");
@@ -80,8 +114,11 @@ export default function App() {
   }, [load, places]);
 
   function showLibrary(show: boolean) {
+    if (!mine.leave()) return;
     setDiscover(false);
     setLibrary(show);
+    setHome(false);
+    window.scrollTo(0, 0);
     requestAnimationFrame(() =>
       document
         .getElementById(show ? "saved-heading" : "results")
@@ -90,6 +127,7 @@ export default function App() {
   }
 
   function editField(field: string) {
+    setHome(false);
     setDiscover(false);
     setLibrary(false);
     requestAnimationFrame(() => {
@@ -164,54 +202,67 @@ export default function App() {
     <>
       <header>
         <div className="bar">
-          <a
-            className="brand"
-            href="#planner"
+          <button
+            className="identity"
             aria-label="Weekend Compass"
-            onClick={() => {
-              setLibrary(false);
-              setDiscover(true);
-            }}
+            onClick={() => explore(0, true)}
           >
-            <span className="brand-mark">
-              <Compass size={30} strokeWidth={2.2} />
-            </span>
+            <svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true">
+              <circle cx="22" cy="22" r="20" fill="#184d40" />
+              <circle
+                cx="22"
+                cy="22"
+                r="16"
+                stroke="#fff"
+                strokeOpacity=".6"
+                strokeDasharray="1 7.37"
+                strokeWidth="3"
+                fill="none"
+              />
+              <path fill="#ff8963" d="M33 8 26 26 17 18Z" />
+              <path fill="#fff" d="m11 36 6-18 9 8Z" />
+              <circle cx="21.5" cy="22" r="2.3" fill="#184d40" />
+            </svg>
             <span>
               Weekend <b>Compass</b>
             </span>
-          </a>
+          </button>
           <nav aria-label="Main">
+            <button
+              aria-current={home ? "page" : undefined}
+              onClick={() => explore(0, true)}
+            >
+              <House />
+              Home
+            </button>
             <button
               aria-label="Discover"
               aria-current={discover ? "page" : undefined}
-              onClick={() => {
-                setLibrary(false);
-                setDiscover(true);
-              }}
+              onClick={() => explore(0)}
             >
-              <Map size={19} />
+              <Compass />
               Discover
             </button>
             <button
+              className="plan-tab"
               aria-label="Planner"
-              aria-current={!discover && !library ? "page" : undefined}
+              aria-current={!home && !discover && !library ? "page" : undefined}
               onClick={() => showLibrary(false)}
             >
-              <CalendarDays size={19} />
-              Planner
+              <CalendarDays />
+              Plan
             </button>
             <button
               aria-label={"Saved plans " + count}
               aria-current={library ? "page" : undefined}
               onClick={() => showLibrary(true)}
             >
-              <Bookmark size={18} />
-              Saved
-              <span className="count">{count}</span>
+              <Heart />
+              Saved{count > 0 && <span className="count">{count}</span>}
             </button>
           </nav>
           <div className="tools">
-            {discover ? (
+            {home || discover || mine.active || library ? (
               <span className="city-label">
                 <MapPin size={17} />
                 Pune
@@ -242,14 +293,33 @@ export default function App() {
         <div className="sr" role="status">
           {announcement}
         </div>
-        {discover ? (
-          <Discover key="discover" f={picks} />
+        {home ? (
+          <Home
+            f={picks}
+            customise={openMine}
+            input={query}
+            update={update}
+            browse={explore}
+            plan={searchHome}
+            ready={load}
+            areas={["Pune", ...new Set(places.map((p) => p.area))]}
+          />
+        ) : discover ? (
+          <Discover
+            customise={openMine}
+            key={"discover" + category}
+            initial={category}
+            f={picks}
+          />
         ) : library ? (
           <section className="library">
             <h1 id="saved-heading" tabIndex={-1}>
-              Saved plans
+              My Weekends
             </h1>
             <p>Bookmarked on this browser · Demo estimates</p>
+            {(mine.items.length > 0 || mine.warning) && (
+              <MyTrips mine={mine} open={openMine} />
+            )}
             {unavailable > 0 && (
               <p>
                 {unavailable} stored{" "}
@@ -257,7 +327,12 @@ export default function App() {
                 preserved in this browser.
               </p>
             )}
-            {!!picks.ids.length && <Discover key="saved" saved f={picks} />}
+            {!!picks.ids.length && (
+              <>
+                <h2>Saved guides</h2>
+                <Discover customise={openMine} key="saved" saved f={picks} />
+              </>
+            )}
             {count === 0 ? (
               <div className="empty">
                 <Bookmark />
@@ -267,13 +342,23 @@ export default function App() {
                   Explore itineraries
                 </button>
               </div>
-            ) : (
-              renderCards(saved)
-            )}
+            ) : saved.length ? (
+              <>
+                <h2>Planner picks</h2>
+                {renderCards(saved)}
+              </>
+            ) : null}
           </section>
+        ) : mine.active ? (
+          <Editor
+            key={mine.active.id}
+            mine={mine}
+            plan={mine.active}
+            back={() => showLibrary(false)}
+          />
         ) : (
           <>
-            <div className="planner-panel">
+            <div className="planner-panel planner-v2">
               <DestinationCover surprise={surprise} disabled={!plans.length} />
               <Filters
                 ready={load === "ready"}
@@ -319,7 +404,7 @@ export default function App() {
                   Demo places could not be loaded. Refresh to try again.
                 </p>
               ) : load === "loading" ? (
-                <p>Loading demo places…</p>
+                <p className="skeleton">Loading demo places…</p>
               ) : firstError ? (
                 <div className="empty">
                   <h3>Check your outing details</h3>

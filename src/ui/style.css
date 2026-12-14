@@ -359,7 +359,7 @@ main {
   box-shadow: 0 3px 0 #4022bb;
 }
 .surprise svg {
-  color: #5a30d8;
+  color: #184d40;
 }
 .surprise:focus-visible,
 .picture button:focus-visible {
@@ -1032,12 +1032,12 @@ dialog::backdrop {
   .edit:hover,
   .filters summary:hover .edit,
   .copy-plan-button:hover {
-    background: #4827be;
+    background: #22654e;
   }
   .bookmark:hover,
   .close:hover,
   .theme-switch:hover {
-    box-shadow: 0 0 0 3px #b9a2fc90;
+    box-shadow: 0 0 0 3px #5ab38e69;
   }
   .card:hover {
     box-shadow: 0 8px 28px #24144e18;

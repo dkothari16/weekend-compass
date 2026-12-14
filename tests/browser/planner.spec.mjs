@@ -160,6 +160,7 @@ test("Discover shows a second trip photo and all café cards", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.getByRole("button", { name: "Discover", exact: true }).click();
   await page
     .getByRole("button", { name: "Open Malshej viewpoint day" })
     .click();

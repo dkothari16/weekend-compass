@@ -138,7 +138,17 @@ export function GroupVote({
               <X />
             </button>
             <p>Group vote · {poll.group} people</p>
-            <h2 id="vote-title" tabIndex={-1} ref={heading}>
+            <progress
+              aria-label="Votes cast"
+              max={poll.group}
+              value={poll.turn}
+            />
+            <h2
+              key={poll.turn + String(handoff)}
+              id="vote-title"
+              tabIndex={-1}
+              ref={heading}
+            >
               {poll.counts
                 ? winners === 1
                   ? "Your group’s pick"

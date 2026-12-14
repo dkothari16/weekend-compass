@@ -82,3 +82,26 @@ test("poll survives reopening SQLite and expires after 24 hours", async (t) => {
   clock += 86400000;
   await call(api, path, undefined, 404);
 });
+
+test("personal itineraries do not change a running group vote", async (t) => {
+  const { initial } = await import("../src/planner/itinerary.ts");
+  const { writeMine } = await import("../src/ui/mineStorage.ts");
+  const api = createApi();
+  t.after(api.close);
+  const poll = await call(api, "/api/polls", defaults, 201);
+  const path = "/api/polls/" + poll.id;
+  await call(api, path, { choice: 1, turn: 0 });
+  const store = new Map([["weekend-compass.poll", poll.id]]);
+  writeMine(
+    {
+      getItem: (key) => store.get(key) ?? null,
+      setItem: (key, value) => store.set(key, value),
+    },
+    initial(4, "mine", "2026-12-19"),
+  );
+  assert.equal(store.get("weekend-compass.poll"), poll.id);
+  assert.deepEqual(
+    (await call(api, path, { choice: 1, turn: 1 })).counts,
+    [0, 2, 0],
+  );
+});

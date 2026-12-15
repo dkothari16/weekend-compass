@@ -1,0 +1,513 @@
+.mode-switch,
+.smart-lead,
+.smart-kicker,
+.smart-fields span,
+.smart-moods,
+.smart-results,
+.smart-body small,
+.smart-price,
+.smart-pages,
+.stop-tools,
+.insert-tools,
+.picker-controls > div,
+.smart-tips strong,
+.smart-tips > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mode-switch {
+  margin: 0 auto 24px;
+  padding: 5px;
+  background: var(--soft);
+  border-radius: 30px;
+  width: fit-content;
+}
+.mode-switch button,
+.smart-moods button,
+.smart-pages button,
+.insert-tools button,
+.picker-controls button,
+.smart-tips button {
+  border-radius: 24px;
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  min-height: 42px;
+  color: var(--accent);
+}
+.mode-switch button[aria-pressed="true"],
+.smart-moods button[aria-pressed="true"],
+.picker-controls button[aria-pressed="true"] {
+  background: var(--action);
+  color: white;
+}
+.smart-lead,
+.smart-results,
+.smart-price,
+.picker-controls > div,
+.smart-tips > div {
+  justify-content: space-between;
+}
+.smart-lead {
+  padding: 4px 0 22px;
+}
+.smart-kicker {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.smart-lead h1 {
+  font: 800 clamp(2rem, 4vw, 3.1rem)/1.1 var(--display);
+  letter-spacing: -0.055em;
+  margin: 6px 0;
+}
+.smart-lead p,
+.smart-hint,
+.smart-body p,
+.picker-controls p,
+.picker-option p,
+.picker-option small,
+.picker-option details,
+.route-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.smart-lead button,
+.smart-results button,
+.stop-tools button,
+.stop-tools a {
+  color: var(--accent);
+  font-size: 0.9rem;
+  min-height: 40px;
+}
+.smart-filters {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  padding: 22px;
+  border-radius: 22px;
+}
+.smart-fields {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.12fr 0.8fr 1fr;
+  gap: 16px;
+}
+.smart-fields label {
+  font-size: 0.84rem;
+  font-weight: 650;
+  min-width: 0;
+}
+.smart-fields span {
+  margin-bottom: 8px;
+  gap: 6px;
+}
+.smart-fields svg {
+  color: var(--accent);
+  width: 17px;
+  height: 17px;
+}
+.smart-fields input,
+.smart-fields select,
+.picker-controls input,
+.picker-controls select {
+  padding: 0 12px;
+  min-height: 46px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 650;
+  font-size: 1rem;
+  border-radius: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.smart-moods {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.smart-moods strong {
+  margin-right: 10px;
+  font-size: 0.9rem;
+}
+.smart-moods button,
+.smart-pages button {
+  border: 1px solid var(--line);
+  padding: 8px 15px;
+  color: var(--text);
+}
+.smart-results {
+  margin: 28px 0 4px;
+  flex-wrap: wrap;
+}
+.smart-results h2 {
+  font: 770 1.65rem/1.18 var(--display);
+  letter-spacing: -0.045em;
+}
+.smart-hint {
+  margin: 6px 0 18px;
+  font-size: 0.86rem;
+}
+.smart-deck {
+  margin-bottom: 22px;
+}
+.smart-picture {
+  position: relative;
+  aspect-ratio: 2.22;
+}
+.smart-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+}
+.smart-picture span {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #fffffff5;
+  color: #184d40;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+.smart-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+.smart-body small {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 570;
+}
+.smart-body h3,
+.picker-option h3 {
+  font: 760 1.36rem/1.15 var(--display);
+  letter-spacing: -0.035em;
+}
+.smart-body p {
+  margin-bottom: 5px;
+}
+.smart-why {
+  margin-top: auto;
+  font-weight: 670;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+.smart-price {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 0.86rem;
+  flex-wrap: wrap;
+}
+.smart-price strong {
+  font-size: 1.14rem;
+}
+.smart-price button {
+  min-height: 42px;
+  padding: 0 15px;
+}
+.smart-pages {
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  margin-bottom: 22px;
+}
+.smart-error {
+  color: var(--error);
+  margin-top: 16px;
+}
+.insert-tools {
+  margin: 10px 0 18px 42px;
+  flex-wrap: wrap;
+}
+.insert-tools button,
+.picker-controls button,
+.smart-tips button,
+.picker-option > button {
+  color: var(--accent);
+  background: var(--soft);
+}
+.stop-tools {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  gap: 18px;
+}
+.stop-tools button,
+.stop-tools a {
+  min-height: 36px;
+  font-size: 0.84rem;
+  font-weight: 690;
+  gap: 4px;
+}
+.stop-tools a {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.mine-stop {
+  padding-bottom: 6px;
+}
+.mine-detail {
+  padding: 8px 0;
+}
+.route-note {
+  margin-top: 18px;
+}
+.smart-tips {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.smart-tips strong {
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.smart-tips > div + div {
+  margin-top: 8px;
+}
+.stop-picker {
+  width: min(620px, 94vw);
+  max-height: 86dvh;
+}
+.picker-controls {
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.picker-controls h2 {
+  font: 760 1.4rem/1.2 var(--display);
+  letter-spacing: -0.04em;
+}
+.picker-controls button {
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+.picker-controls label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.picker-controls p,
+.picker-option small,
+.picker-option p {
+  font-size: 0.82rem;
+}
+.picker-option {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.picker-option > img,
+.picker-option > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 15px;
+}
+.picker-option > button {
+  height: 42px;
+  border-radius: 50%;
+}
+.picker-option h3 {
+  font-size: 1.12rem;
+  margin: 2px 0 5px;
+}
+.picker-option details {
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-top: 5px;
+}
+.picker-option summary {
+  font-weight: 700;
+}
+.stop-picker > .smart-hint {
+  padding: 18px;
+}
+@media (hover: hover) {
+  .insert-tools button:hover,
+  .smart-tips button:hover,
+  .picker-option > button:hover,
+  .smart-pages button:hover,
+  .smart-moods button:hover {
+    color: white;
+    background: var(--action);
+  }
+}
+@media (max-width: 900px) {
+  .smart-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .smart-fields label:first-child {
+    grid-column: 1/-1;
+  }
+  .smart-filters {
+    padding: 16px;
+  }
+  .smart-moods {
+    gap: 6px;
+  }
+  .smart-moods button {
+    font-size: 0.83rem;
+    padding: 7px 12px;
+  }
+  .smart-moods strong {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 600px) {
+  .mode-switch {
+    width: 100%;
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+  .mode-switch button {
+    font-size: 0.8rem;
+    padding: 7px;
+    flex: 1 0 auto;
+    gap: 5px;
+  }
+  .smart-lead p,
+  .smart-kicker {
+    display: none;
+  }
+  .smart-lead {
+    padding: 0 0 12px;
+  }
+  .smart-lead h1 {
+    font-size: 1.78rem;
+  }
+  .smart-fields label,
+  .smart-hint {
+    font-size: 0.81rem;
+  }
+  .smart-results {
+    margin-top: 22px;
+    gap: 2px;
+  }
+  .smart-results h2 {
+    font-size: 1.38rem;
+  }
+  .smart-results button {
+    min-height: 36px;
+    font-size: 0.8rem;
+  }
+  .insert-tools {
+    margin: 0 0 12px 0;
+  }
+  .insert-tools button {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+  .stop-tools {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stop-tools button,
+  .stop-tools a {
+    min-height: 42px;
+  }
+  .picker-controls {
+    padding: 14px;
+    gap: 8px;
+  }
+  .picker-option {
+    grid-template-columns: 54px minmax(0, 1fr) 40px;
+    padding: 14px 12px;
+    gap: 9px;
+  }
+  .picker-option > img,
+  .picker-option > span {
+    height: 60px;
+  }
+  .picker-option h3 {
+    font-size: 1rem;
+  }
+  .picker-controls h2 {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 370px) {
+  .mode-switch svg,
+  .smart-fields svg {
+    display: none;
+  }
+  .smart-body {
+    padding: 14px;
+  }
+  .smart-filters {
+    padding: 12px;
+  }
+  .stop-tools button {
+    font-size: 0.76rem;
+  }
+  .smart-lead h1 {
+    font-size: 1.5rem;
+  }
+}
+@media (max-height: 590px) {
+  .picker-controls {
+    position: static;
+  }
+}
+.picker-controls label,
+.picker-controls button,
+.mode-switch button {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.picker-controls button {
+  flex-shrink: 0;
+}
+.picker-controls label select {
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.picker-controls input {
+  flex: 1;
+}
+.picker-controls h2 {
+  overflow-wrap: anywhere;
+}
+.smart-card .smart-price strong {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 450px) {
+  .picker-controls input {
+    font-size: 0.9rem;
+  }
+  .picker-controls button {
+    padding: 0 10px;
+  }
+  .picker-controls label {
+    gap: 9px;
+  }
+}

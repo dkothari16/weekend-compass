@@ -39,6 +39,8 @@ test("Home search passes the inputs to Planner and favourites survive refresh", 
   await page.getByLabel("Group size", { exact: true }).fill("3");
   await page.getByLabel("Total budget in INR").fill("500");
   await button(page, "Search").click();
+  await expect(page.getByLabel("Group budget (₹)")).toHaveValue("500");
+  await button(page, "Quick plans & voting").click();
   const summary = page.locator(".filters summary");
   await expect(summary).toContainText("₹500");
   await expect(summary).toContainText("3 people");

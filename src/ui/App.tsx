@@ -1,8 +1,13 @@
+import { Smart } from "./Smart";
+import { areas } from "../planner/catalog";
+import { defaults as smartDefaults, recommend } from "../planner/smart";
+import { saturday } from "../planner/smart";
 import { useEffect, useState } from "react";
 import {
   Bookmark,
   ChevronDown,
   MapPin,
+  Users,
   Compass,
   Info,
   Sparkles,
@@ -26,6 +31,8 @@ const backend = !!document.querySelector('meta[name="weekend-api"]');
 const provider = backend ? serverProvider : demoProvider;
 
 export default function App() {
+  const [smart, setSmart] = useState(true);
+  const [prefs, preferences] = useState(smartDefaults);
   const [discover, setDiscover] = useState(false);
   const [home, setHome] = useState(true);
   const [category, setCategory] = useState(0);
@@ -39,14 +46,25 @@ export default function App() {
     window.scrollTo(0, 0);
   }
   function searchHome(random: boolean) {
-    const results = planOutings(places, query);
+    const req = {
+      ...smartDefaults,
+      area: query.location,
+      group: query.group,
+      budget: query.budget,
+      minutes: query.minutes,
+    };
     setDraft(query);
-    if (random && results.length) {
-      setSelection({
-        plan: results[Math.floor(Math.random() * results.length)],
-        random: true,
-      });
-      return;
+    preferences(req);
+    setSmart(true);
+    if (random) {
+      const results = recommend(req, saturday()).filter((r) => !r.c.missing);
+      if (results.length) {
+        openMine({
+          ...results[Math.floor(Math.random() * results.length)].p,
+          id: crypto.randomUUID(),
+        });
+        return;
+      }
     }
     showLibrary(false);
   }
@@ -54,6 +72,7 @@ export default function App() {
   const mine = useMine();
   function openMine(item: Parameters<typeof mine.open>[0]) {
     if (!mine.open(item)) return;
+    setSmart(true);
     setHome(false);
     setLibrary(false);
     setDiscover(false);
@@ -262,7 +281,7 @@ export default function App() {
             </button>
           </nav>
           <div className="tools">
-            {home || discover || mine.active || library ? (
+            {home || discover || mine.active || library || smart ? (
               <span className="city-label">
                 <MapPin size={17} />
                 Pune
@@ -302,7 +321,7 @@ export default function App() {
             browse={explore}
             plan={searchHome}
             ready={load}
-            areas={["Pune", ...new Set(places.map((p) => p.area))]}
+            areas={areas}
           />
         ) : discover ? (
           <Discover
@@ -358,87 +377,112 @@ export default function App() {
           />
         ) : (
           <>
-            <div className="planner-panel planner-v2">
-              <DestinationCover surprise={surprise} disabled={!plans.length} />
-              <Filters
-                ready={load === "ready"}
-                draft={draft}
-                change={setDraft}
-                areas={["Pune", ...new Set(places.map((p) => p.area))]}
-                submit={() => {
-                  setSubmission((n) => n + 1);
-                  document.getElementById("results")?.focus();
-                }}
-              />
-            </div>
-            <section
-              id="results"
-              aria-labelledby="result-heading"
-              tabIndex={-1}
+            <div
+              className="mode-switch"
+              role="group"
+              aria-label="Planning mode"
             >
-              <div className="resulthead">
-                <h2 id="result-heading">
-                  Plans for you <Sparkles size={24} aria-hidden="true" />
-                </h2>
-                <Activities
-                  value={draft.preference}
-                  select={(preference) => setDraft({ ...draft, preference })}
-                />
-              </div>
-              <div role="status" className="sr" aria-atomic="true">
-                <span key={submission}>
-                  {load === "ready" && !firstError
-                    ? `${plans.length} ${plans.length === 1 ? "itinerary" : "itineraries"} found.`
-                    : ""}
-                </span>
-              </div>
-              {backend && load === "ready" && (
-                <GroupVote
-                  draft={draft}
-                  canStart={plans.length >= 2 && draft.group >= 2}
-                  openPlan={(plan) => setSelection({ plan, random: false })}
-                />
-              )}
-              {load === "failed" ? (
-                <p role="alert">
-                  Demo places could not be loaded. Refresh to try again.
-                </p>
-              ) : load === "loading" ? (
-                <p className="skeleton">Loading demo places…</p>
-              ) : firstError ? (
-                <div className="empty">
-                  <h3>Check your outing details</h3>
-                  <p>
-                    Enter a valid time, budget and group size to see matching
-                    plans.
-                  </p>
-                  <button onClick={() => editField(firstError)}>
-                    Edit details
-                  </button>
-                </div>
-              ) : plans.length ? (
-                renderCards(plans)
-              ) : (
-                <div className="empty">
-                  <MapPin />
-                  <h3>No outings fit this search</h3>
-                  <p>
-                    Try Pune, Old City, Saras Baug or Deccan. Select All plans,
-                    allow more time or increase the group budget.
-                  </p>
-                  <button
-                    className="primary"
-                    onClick={() => {
-                      setDraft(defaults);
-                      setAnnouncement("Pune demo itineraries restored.");
+              <button aria-pressed={smart} onClick={() => setSmart(true)}>
+                <Sparkles size={16} />
+                Smart planner
+              </button>
+              <button aria-pressed={!smart} onClick={() => setSmart(false)}>
+                <Users size={16} />
+                Quick plans & voting
+              </button>
+            </div>
+            {smart ? (
+              <Smart q={prefs} set={preferences} open={openMine} />
+            ) : (
+              <>
+                <div className="planner-panel planner-v2">
+                  <DestinationCover
+                    surprise={surprise}
+                    disabled={!plans.length}
+                  />
+                  <Filters
+                    ready={load === "ready"}
+                    draft={draft}
+                    change={setDraft}
+                    areas={["Pune", ...new Set(places.map((p) => p.area))]}
+                    submit={() => {
+                      setSubmission((n) => n + 1);
                       document.getElementById("results")?.focus();
                     }}
-                  >
-                    Show Pune demo plans
-                  </button>
+                  />
                 </div>
-              )}
-            </section>
+                <section
+                  id="results"
+                  aria-labelledby="result-heading"
+                  tabIndex={-1}
+                >
+                  <div className="resulthead">
+                    <h2 id="result-heading">
+                      Plans for you <Sparkles size={24} aria-hidden="true" />
+                    </h2>
+                    <Activities
+                      value={draft.preference}
+                      select={(preference) =>
+                        setDraft({ ...draft, preference })
+                      }
+                    />
+                  </div>
+                  <div role="status" className="sr" aria-atomic="true">
+                    <span key={submission}>
+                      {load === "ready" && !firstError
+                        ? `${plans.length} ${plans.length === 1 ? "itinerary" : "itineraries"} found.`
+                        : ""}
+                    </span>
+                  </div>
+                  {backend && load === "ready" && (
+                    <GroupVote
+                      draft={draft}
+                      canStart={plans.length >= 2 && draft.group >= 2}
+                      openPlan={(plan) => setSelection({ plan, random: false })}
+                    />
+                  )}
+                  {load === "failed" ? (
+                    <p role="alert">
+                      Demo places could not be loaded. Refresh to try again.
+                    </p>
+                  ) : load === "loading" ? (
+                    <p className="skeleton">Loading demo places…</p>
+                  ) : firstError ? (
+                    <div className="empty">
+                      <h3>Check your outing details</h3>
+                      <p>
+                        Enter a valid time, budget and group size to see
+                        matching plans.
+                      </p>
+                      <button onClick={() => editField(firstError)}>
+                        Edit details
+                      </button>
+                    </div>
+                  ) : plans.length ? (
+                    renderCards(plans)
+                  ) : (
+                    <div className="empty">
+                      <MapPin />
+                      <h3>No outings fit this search</h3>
+                      <p>
+                        Try Pune, Old City, Saras Baug or Deccan. Select All
+                        plans, allow more time or increase the group budget.
+                      </p>
+                      <button
+                        className="primary"
+                        onClick={() => {
+                          setDraft(defaults);
+                          setAnnouncement("Pune demo itineraries restored.");
+                          document.getElementById("results")?.focus();
+                        }}
+                      >
+                        Show Pune demo plans
+                      </button>
+                    </div>
+                  )}
+                </section>
+              </>
+            )}
           </>
         )}
       </main>

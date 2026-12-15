@@ -1,4 +1,4 @@
-# Weekend Compass 2.0 — Visual Experience Redesign
+# Weekend Compass 2.1 — Smart Itinerary Planner
 
 A Pune outing planner with curated guides and a personal itinerary editor. No account, API keys or external services are needed to run it.
 
@@ -8,22 +8,24 @@ Open the project folder in VS Code. Use Node 24 and run `npm ci` followed by `np
 
 ## Finding your way around
 
-- **Home** starts with Pune, five hours, ₹2,000 and four people. Edit these before Search or Surprise me. Search uses the existing six-place recommendation engine with Walking and All plans as the starting options. Plan offers the full controls, including exact minutes and transport. The homepage shelves are curated independently of those search inputs.
+- **Home** starts with Pune, five hours, ₹2,000 and four people. Edit these before Search or Surprise me. Search opens the smart planner. Surprise me selects a random match with complete estimates when available. The homepage shelves are curated independently.
+- **Smart planner** considers 22 Pune guides, three shorter walks, five free visits and 42 café visits. Use a neighbourhood or leave the area blank. Try Camp with Food, four people, 300 minutes and ₹2,000. Combine interests to require every selected interest. Trips with unknown costs are separate from complete matches. Select Pune Station for day trips that start there.
+- **Edit trip** lets you insert or replace stops. Café break prioritises the same neighbourhood, without checking actual distances. Café prices use half the listed estimate for two per person. Enter travel times for changed connections and review fares. Suggestions can reduce a cost or duration without fully resolving an overrun.
 - **Discover** covers 22 Pune-area itineraries. Use the mood chips, text search and filters, or open the café guide for 42 food stops. A plus sign means the estimate is incomplete. Prices and travel times are illustrative. Guide totals are for four. Area photos and food examples are labelled. A pin marks a stop without matching photography.
-- **Plan** offers group estimates, individual estimates and single-device voting on the local Node server. Open a guide and select Customise Plan to make an editable copy.
+- **Quick plans & voting** offers group estimates, individual estimates and single-device voting on the local Node server. Open a guide and select Customise Plan to make an editable copy.
 - **Saved** opens My Weekends. This groups personal itineraries, bookmarked guides and generated plans. Data and theme choices are local to the browser origin. Different ports keep separate browser storage.
 - Mobile navigation stays at the bottom. Swipe horizontally for more choices. The map, listing and source links open external sites.
 
 ## Design and testing
 
-The new homepage is in src/ui/Home.tsx. Shared presentation rules live in src/ui/experience.css. Discover.tsx provides reusable trip and café cards and galleries. stopPhotos.ts maps known stops to the existing photo library. No changes to the provider, datasets, price calculations, server, database schema or dependencies.
+The planner in src/planner/smart.ts filters and ranks options from src/planner/catalog.ts. The editor uses src/planner/itinerary.ts for totals and timing. The React views are in src/ui/Smart.tsx and src/ui/Mine.tsx. The data is local and illustrative. No location permission or keys are needed.
 
-Run `npm test` and `npm run build`. For browser coverage run `npx playwright install chromium` then `npm run test:ui`. On the preview machine, the production build and 37 Node tests passed. macOS denied the Playwright Chromium process at launch for all 25 cases. Separate in-app browser checks covered the seven requested widths, all guide dialogs, the café list, search, reset, personalisation entry, vote completion, bookmarks, theme persistence, Escape and copy feedback. Run the full browser suite on an unrestricted development machine before a public release.
+Run `npm test` and `npm run build`. For browser tests run `npx playwright install chromium` then `npm run test:ui`. The 2.1 release passed 45 Node tests, 26 Chromium browser tests and the production build.
 
 ## Try the editor
 
 1. Open Discover, select **Camp on a small budget** and choose **Customise Plan**. You can also start from a saved Discover favourite.
-2. Edit the title in the photograph. The initial date is the next Saturday (including today). The original end time and known group subtotal are editable starting limits, even when some prices are missing.
+2. Edit the title in the photograph. The default date is the next Saturday (including today). The smart planner adjusts the Friday guide to the following Friday. The original end time and known group subtotal are editable starting limits, even when some prices are missing.
 3. Set **Finish by** to 14:30 and **Group budget** to ₹1,600. Select **Edit** for Marz-O-Rin, set the visit to 45 minutes and the next walk to 20 minutes. Expect a 13:25 finish and ₹600 left for four.
 4. Move or remove stops. New travel legs show TBD until you fill them in. **Undo** reverses the last input change, including a reset. **Reset** restores the guide with default limits and date. Saving updates the personal copy.
 5. Use **Saved → My Itineraries** to edit, duplicate, rename, delete or copy the current itinerary. Copy for WhatsApp writes plain text to your clipboard or opens a selectable fallback. Nothing is sent automatically.
@@ -33,7 +35,7 @@ Run `npm test` and `npm run build`. For browser coverage run `npx playwright ins
 - Entry and food totals are divided by four to get estimated rates per person. Transport and other expenses apply to the whole group. Reconfirm paid travel after changing the group size or route. Check the source's warnings, including GST. Blank expenses mean unknown. Enter zero only when you have confirmed there is no charge.
 - Missing travel times make downstream arrivals unknown. The summary then gives a lower bound. Red means even the known values exceed a limit. Amber means incomplete information, at most 15 minutes spare or at most 10% of the budget left. Green means estimated headroom. No live routing, fares, availability or time-zone adjustment. The finish limit must be on the same day.
 - Per-stop guide prices are references, not additional charges. Removing a food stop clears a shared food estimate for review or sets food to zero when none remain. Removing a potential admission stop clears a nonzero entry estimate. Check extras and the original guide notes after editing. Only matching photos are used. Pins mark stops without an image, and food examples and area views are labelled.
-- Personal copies use `weekend-compass.itineraries.v1` in localStorage. They depend on the original guide IDs and stop order. Use one editing tab at a time. Clearing browser data removes copies. Only saved changes persist. Reset and undo history is session-only. Group voting remains available for generated Planner options.
+- Personal copies use `weekend-compass.itineraries.v2` in localStorage. The app reads v1 copies until the first v2 save or deletion. They depend on the original guide IDs and stop order. Use one editing tab at a time. Clearing browser data removes copies. Only saved changes persist. Reset and undo history is session-only. Group voting remains available for generated Planner options.
 - The original guide data and existing browser storage keys are preserved. Browser tests open the relevant navigation item from Home.
 
 ## Make It Mine editor files
@@ -138,7 +140,7 @@ The planner is a plain function. It receives places and inputs, matches city or 
 
 To add another city, provide records with distinct place IDs and a shared route name for nearby stops. For a real service, implement PlaceProvider.listPlaces() using your own backend and validate the response there. Keep vendor credentials on that server. Review the demo-specific UI copy, travel model and saved-plan version when changing providers.
 
-## Scope and privacy
+## Quick plans scope and privacy
 
 - The demo recognizes Pune, Old City, Saras Baug and Deccan, ignoring case. A blank location uses Pune. Other cities currently return an empty state.
 - Time and budget cover the first stop through the last. Getting there and returning home are extra. The demo omits opening hours, queues, traffic and live fares.

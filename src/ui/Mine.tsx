@@ -1,3 +1,5 @@
+import { cover, Suggestions, StopPicker, type Selection } from "./Smart";
+import { Plus, Coffee, ArrowLeftRight } from "lucide-react";
 import { stopPhoto } from "./stopPhotos";
 import { useState, useEffect } from "react";
 import {
@@ -28,19 +30,10 @@ import {
 import { readMine, writeMine, mineKey } from "./mineStorage";
 import { CopyText } from "./CopyPlan";
 import { duration, money, people } from "./format";
-import gallery from "../data/gallery.json";
+import { saturday } from "../planner/smart";
 import data from "../data/discovery.json";
 import "./mine.css";
 
-function saturday() {
-  const d = new Date();
-  d.setDate(d.getDate() + ((6 - d.getDay()) % 7));
-  return [
-    d.getFullYear(),
-    String(d.getMonth() + 1).padStart(2, "0"),
-    String(d.getDate()).padStart(2, "0"),
-  ].join("-");
-}
 function load() {
   try {
     return { items: readMine(localStorage), warning: "" };
@@ -108,8 +101,6 @@ export function useMine() {
 }
 type Library = ReturnType<typeof useMine>;
 type Shot = { label: string; src: string };
-const trips: Record<number, Shot[]> = gallery.trips;
-const cafes: Record<string, Shot[]> = gallery.cafes;
 const photo = (s: Shot) => "./photos/" + s.src + ".jpg";
 function message(p: Mine) {
   const c = calculate(p),
@@ -171,7 +162,7 @@ export function MyTrips({
       )}
       {mine.items.map((p) => (
         <article className="my-row" key={p.id}>
-          <img alt="" src={photo(trips[p.source][0])} />
+          <img alt="" src={photo(cover(p.source))} />
           <div>
             <h3>{p.name}</h3>
             <small>
@@ -270,6 +261,7 @@ export function Editor({
   plan: Mine;
   back: () => void;
 }) {
+  const [choice, pick] = useState<Selection | null>(null);
   const [history, stack] = useState<Mine[]>([]);
   const [saved, notify] = useState(false);
   const [editing, select] = useState<number | null>(null);
@@ -333,7 +325,9 @@ export function Editor({
         </button>
         <button
           onClick={() => {
-            change(initial(p.source, p.id, initialDate));
+            change(
+              initial(p.source, p.id, p.source === 8 ? p.date : initialDate),
+            );
             select(null);
           }}
         >
@@ -342,7 +336,7 @@ export function Editor({
         </button>
       </div>
       <div className="mine-banner">
-        <img alt={trips[p.source][0].label} src={photo(trips[p.source][0])} />
+        <img alt={cover(p.source).label} src={photo(cover(p.source))} />
         <div>
           <span>
             <MapPin size={15} />
@@ -381,7 +375,7 @@ export function Editor({
         <Field
           label="People"
           min={1}
-          max={99}
+          max={100}
           value={p.group}
           on={(group) => change({ group, confirmed: false })}
         />
@@ -398,6 +392,25 @@ export function Editor({
         </p>
       )}
       {mine.warning && <p role="alert">{mine.warning}</p>}
+      <Suggestions
+        plan={p}
+        apply={(plan) => {
+          change(plan);
+          select(null);
+        }}
+      />
+      {choice && (
+        <StopPicker
+          plan={p}
+          choice={choice}
+          close={() => pick(null)}
+          apply={(next) => {
+            pick(null);
+            select(null);
+            change(next);
+          }}
+        />
+      )}
       <div className="mine-grid">
         <div>
           <div className="mine-heading">
@@ -406,6 +419,28 @@ export function Editor({
               {p.stops.length} {p.stops.length === 1 ? "stop" : "stops"} ·{" "}
               {t.mode}
             </span>
+          </div>
+          <div className="insert-tools">
+            <button
+              onClick={() =>
+                pick({ at: p.stops.length, replace: false, coffee: false })
+              }
+            >
+              <Plus size={17} />
+              Add stop
+            </button>
+            <button
+              onClick={() =>
+                pick({
+                  at: Math.min(1, p.stops.length),
+                  replace: false,
+                  coffee: true,
+                })
+              }
+            >
+              <Coffee size={17} />
+              Café break
+            </button>
           </div>
           <ol className="mine-stops">
             {c.timeline.map((s, i) => {
@@ -497,6 +532,38 @@ export function Editor({
                         <Trash2 />
                       </button>
                     </div>
+                    <div className="stop-tools">
+                      <button
+                        onClick={() =>
+                          pick({
+                            at: i,
+                            replace: true,
+                            coffee: s.id.startsWith("C"),
+                          })
+                        }
+                        aria-label={"Replace " + s.name}
+                      >
+                        <ArrowLeftRight size={15} />
+                        Replace
+                      </button>
+                      <button
+                        onClick={() =>
+                          pick({ at: i + 1, replace: false, coffee: false })
+                        }
+                        aria-label={"Add after " + s.name}
+                      >
+                        <Plus size={15} />
+                        Add after
+                      </button>
+                      {place &&
+                        "url" in place &&
+                        typeof place.url === "string" &&
+                        place.url && (
+                          <a href={place.url} target="_blank" rel="noreferrer">
+                            Map ↗
+                          </a>
+                        )}
+                    </div>
                     {expanded && (
                       <div className="mine-detail">
                         <Field
@@ -517,6 +584,10 @@ export function Editor({
               );
             })}
           </ol>
+          <p className="route-note">
+            New legs need travel times. Check the map before setting minutes.
+            Review admission and meal costs after changes.
+          </p>
           <details className="mine-notes">
             <summary>Original guide notes</summary>
             <p>
@@ -591,8 +662,8 @@ export function Editor({
             />
           </div>
           <p>
-            Entry and food split the guide’s four-person estimate equally.
-            Transport stays fixed. Blank costs are unknown.
+            Entry and food are per person. Café estimates use half the cost for
+            two. Transport stays fixed. Blank costs are unknown.
           </p>
           {t.extra && (
             <p className="mine-alert">

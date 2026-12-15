@@ -1,8 +1,14 @@
-import { calculate, guide, type Mine } from "../planner/itinerary.ts";
+import {
+  calculate,
+  guide,
+  validStop,
+  type Mine,
+} from "../planner/itinerary.ts";
 
-export const mineKey = "weekend-compass.itineraries.v1";
+export const mineKey = "weekend-compass.itineraries.v2";
 export function readMine(store: Storage): Mine[] {
-  const raw = store.getItem(mineKey);
+  const raw =
+    store.getItem(mineKey) ?? store.getItem("weekend-compass.itineraries.v1");
   if (raw === null) return [];
   const rows = JSON.parse(raw);
   if (
@@ -37,7 +43,7 @@ export function readMine(store: Storage): Mine[] {
       p.stops.some(
         (s: Mine["stops"][number]) =>
           !Number.isInteger(s.index) ||
-          !trip.steps[s.index] ||
+          !validStop(p.source, s) ||
           typeof s.travel !== "string" ||
           typeof s.visit !== "string",
       ) ||

@@ -1,6 +1,12 @@
-import data from "../data/discovery.json" with { type: "json" };
+import { guide, places, cafe, cost, visit, catalog } from "./catalog.ts";
+export { guide };
 
-export type Stop = { index: number; visit: string; travel: string };
+export type Stop = {
+  place?: string;
+  index: number;
+  visit: string;
+  travel: string;
+};
 export type Mine = {
   id: string;
   source: number;
@@ -17,8 +23,26 @@ export type Mine = {
   extras: string;
   confirmed: boolean;
 };
-export const guide = (source: number) =>
-  data.trips.find((t) => t.id === source)!;
+export function step(source: number, s: Stop) {
+  if (!s.place) return guide(source).steps[s.index];
+  return {
+    id: s.place,
+    name: places[s.place].name,
+    minutes: +s.visit,
+    transfer: +s.travel,
+    time: "",
+    end: "",
+  };
+}
+export function validStop(source: number, s: Stop) {
+  return (
+    Number.isInteger(s.index) &&
+    (s.place !== undefined
+      ? s.index < 0 && catalog.includes(s.place)
+      : !!guide(source).steps[s.index])
+  );
+}
+
 export const amount = (s: string) =>
   /^\d{1,7}(\.\d{1,2})?$/.test(s) ? Number(s) : null;
 const minutes = (s: string) => (/^\d{1,4}$/.test(s) && +s <= 1440 ? +s : null);
@@ -63,22 +87,11 @@ export function reorder(p: Mine, i: number, delta: -1 | 1 | null): Mine {
     return p;
   const [moving] = list.splice(i, 1);
   if (delta !== null) list.splice(i + delta, 0, moving);
-  const t = guide(p.source);
-  const stops = list.map((s, j) => {
-    const old = p.stops.indexOf(s);
-    const travel = !j
-      ? "0"
-      : list[j - 1] === p.stops[old - 1]
-        ? s.travel
-        : list[j - 1].index === s.index - 1
-          ? String(t.steps[s.index].transfer)
-          : "";
-    return { ...s, travel };
-  });
-  const isMeal = (s: Stop) => /^(C|F)/.test(t.steps[s.index].id);
+  const stops = reconnect(p, list);
+  const isMeal = (s: Stop) => /^(C|F)/.test(step(p.source, s).id);
   const removeFood = delta === null && isMeal(moving);
   const removeEntry =
-    delta === null && !isMeal(moving) && t.steps[moving.index].id !== "H";
+    delta === null && !isMeal(moving) && step(p.source, moving).id !== "H";
   return {
     ...p,
     stops,
@@ -87,9 +100,71 @@ export function reorder(p: Mine, i: number, delta: -1 | 1 | null): Mine {
     entry: removeEntry && p.entry !== "0" ? "" : p.entry,
   };
 }
+function reconnect(p: Mine, list: Stop[]) {
+  const t = guide(p.source);
+  return list.map((s, j) => {
+    const old = p.stops.indexOf(s);
+    const travel = !j
+      ? "0"
+      : old > 0 && list[j - 1] === p.stops[old - 1]
+        ? s.travel
+        : !s.place && !list[j - 1].place && list[j - 1].index === s.index - 1
+          ? String(t.steps[s.index].transfer)
+          : "";
+    return { ...s, travel };
+  });
+}
+// Added stops have negative local keys. Original stop indices never change.
+export function insert(p: Mine, at: number, id: string, replace = false): Mine {
+  if (
+    !catalog.includes(id) ||
+    !Number.isInteger(at) ||
+    at < 0 ||
+    at > p.stops.length ||
+    (replace && !p.stops[at]) ||
+    p.stops.some((s) => step(p.source, s).id === id)
+  )
+    return p;
+  const list = p.stops.slice();
+  const old = replace ? step(p.source, list[at]).id : null;
+  const added: Stop = {
+    index: Math.min(0, ...list.map((s) => s.index)) - 1,
+    place: id,
+    visit: String(visit(id) ?? ""),
+    travel: "",
+  };
+  list.splice(at, replace ? 1 : 0, added);
+  const result = { ...p, stops: reconnect(p, list), confirmed: false };
+  // Only adjust known category totals. A manually edited subtotal cannot be split reliably.
+  for (const kind of ["entry", "food"] as const) {
+    const included = (k: string) =>
+      kind === "food"
+        ? cafe(k) || k === "F"
+        : !cafe(k) && k !== "F" && k !== "H";
+    const ids = p.stops.map((s) => step(p.source, s).id).filter(included);
+    const removed = old && included(old) ? old : null;
+    const add = included(id) ? id : null;
+    if (!removed && !add) continue;
+    const base = amount(p[kind]);
+    const sum = ids.reduce((n, key) => n + (cost(key) ?? NaN), 0);
+    const price = add ? cost(add) : 0;
+    if (removed && ids.length === 1) {
+      result[kind] = price === null ? "" : String(price);
+      continue;
+    }
+    if (base === null || price === null || (removed && sum !== base)) {
+      result[kind] = "";
+      continue;
+    }
+    result[kind] = String(
+      Math.round((base + price - (removed ? cost(removed)! : 0)) * 100) / 100,
+    );
+  }
+  return result;
+}
 export function calculate(p: Mine) {
   const t = guide(p.source);
-  const group = /^[1-9]\d?$/.test(p.group) ? +p.group : null;
+  const group = /^([1-9]\d?|100)$/.test(p.group) ? +p.group : null;
   const start = clock(p.start),
     finish = clock(p.finish),
     budget = amount(p.budget);
@@ -102,7 +177,7 @@ export function calculate(p: Mine) {
     new Date(p.date).toISOString().slice(0, 10) !== p.date
   )
     errors.push("Choose an outing date.");
-  if (!group) errors.push("Choose 1 to 99 people.");
+  if (!group) errors.push("Choose 1 to 100 people.");
   if (start === null || finish === null || finish <= start)
     errors.push("Finish by must be later than start on the same day.");
   if (
@@ -128,7 +203,7 @@ export function calculate(p: Mine) {
     if (visit === null) unknown = true;
     return {
       ...s,
-      ...t.steps[s.index],
+      ...step(p.source, s),
       arrival,
       departure: unknown || start === null ? null : start + elapsed,
     };

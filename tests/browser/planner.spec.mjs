@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 async function openPlanner(page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Planner", exact: true }).click();
+  await page.getByRole("button", { name: "Quick plans & voting" }).click();
 }
 
 const filters = (page) => page.locator(".filters > summary");
